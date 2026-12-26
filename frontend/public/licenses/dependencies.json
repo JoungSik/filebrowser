@@ -1,0 +1,2738 @@
+[
+  {
+    "ecosystem": "npm",
+    "name": "@babel/generator",
+    "version": "8.0.0-rc.5",
+    "url": "https://registry.npmjs.org/@babel/generator/-/generator-8.0.0-rc.5.tgz",
+    "sha256": "ef77c38edb684a2e3e76f2ed5c5e1ee2e6ac54f12a9e94d69cde8ead5fcfb1de",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-string-parser",
+    "version": "7.27.1",
+    "url": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-7.27.1.tgz",
+    "sha256": "a6105d5086dec551a9963c3e27f5ec01a45e2227ebaf6d1bcfed8174859714d1",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-string-parser",
+    "version": "8.0.0-rc.5",
+    "url": "https://registry.npmjs.org/@babel/helper-string-parser/-/helper-string-parser-8.0.0-rc.5.tgz",
+    "sha256": "50228633382a07a952311582f7038f4af7d20df4a7a9f3dd64f06ddcbdf39ad0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-validator-identifier",
+    "version": "7.28.5",
+    "url": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-7.28.5.tgz",
+    "sha256": "a68c11e632e68c16869c8d6c80cb63111fda9f04e8ad8991794b9680b004ded5",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/helper-validator-identifier",
+    "version": "8.0.0-rc.5",
+    "url": "https://registry.npmjs.org/@babel/helper-validator-identifier/-/helper-validator-identifier-8.0.0-rc.5.tgz",
+    "sha256": "06dd3cea46610fa8ed64b1c1215a8777cebe9c7130e856a84dad58faf5daa336",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/parser",
+    "version": "7.29.3",
+    "url": "https://registry.npmjs.org/@babel/parser/-/parser-7.29.3.tgz",
+    "sha256": "f1351b57b5d6828b8091528e1cc162d73ed7c78bc9c889f7246ea6b6d9bebb6e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/parser",
+    "version": "8.0.0-rc.5",
+    "url": "https://registry.npmjs.org/@babel/parser/-/parser-8.0.0-rc.5.tgz",
+    "sha256": "a47a466af1ca08e0a29bfb8bf8687f73d747dbe62dc3c2dd9755ed1e4274b551",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/runtime",
+    "version": "7.28.6",
+    "url": "https://registry.npmjs.org/@babel/runtime/-/runtime-7.28.6.tgz",
+    "sha256": "b6e24cd97ad524c9081afd19382ac50d0bd589ce7a56ac22c59faf728faa7db0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/types",
+    "version": "7.29.0",
+    "url": "https://registry.npmjs.org/@babel/types/-/types-7.29.0.tgz",
+    "sha256": "9ce5f499581a1b3867cd990480ca441f96230abcc7cd75c170c2b45a7d0fe1cb",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@babel/types",
+    "version": "8.0.0-rc.5",
+    "url": "https://registry.npmjs.org/@babel/types/-/types-8.0.0-rc.5.tgz",
+    "sha256": "d0dfad6a1687621554cd3eb6079bfefe426c8ea66755a17da7290d233fa5425d",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@chenfengyuan/vue-number-input",
+    "version": "2.0.1",
+    "url": "https://registry.npmjs.org/@chenfengyuan/vue-number-input/-/vue-number-input-2.0.1.tgz",
+    "sha256": "f0d4bcdf82f278da5aecc47c76aaf2f6328185ca05316f5a7e9e73eb76e3a351",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@intlify/core-base",
+    "version": "11.4.2",
+    "url": "https://registry.npmjs.org/@intlify/core-base/-/core-base-11.4.2.tgz",
+    "sha256": "f758954208b67b0f97f25a7543d4a357905c2ed2326d1f7680e55f0ee4e69d88",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@intlify/devtools-types",
+    "version": "11.4.2",
+    "url": "https://registry.npmjs.org/@intlify/devtools-types/-/devtools-types-11.4.2.tgz",
+    "sha256": "1ed43e44e1f35208c79d413824bd50acae0e99850103a60ae77c15d9bceb64f6",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@intlify/message-compiler",
+    "version": "11.4.2",
+    "url": "https://registry.npmjs.org/@intlify/message-compiler/-/message-compiler-11.4.2.tgz",
+    "sha256": "fe98fdf790e34bd3e54034fb2276e93ca6ccd7d8e97bb24d8c95bb606bcc5561",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@intlify/shared",
+    "version": "11.4.2",
+    "url": "https://registry.npmjs.org/@intlify/shared/-/shared-11.4.2.tgz",
+    "sha256": "a873bc864758876062e22a42fca3355d6db600343d9e87f7db929d3c0e610122",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/gen-mapping",
+    "version": "0.3.13",
+    "url": "https://registry.npmjs.org/@jridgewell/gen-mapping/-/gen-mapping-0.3.13.tgz",
+    "sha256": "bc16f658c1f6d63e0c8738ab881d03f49f1955d8f853cdcb8f7d315cf62f0082",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/remapping",
+    "version": "2.3.5",
+    "url": "https://registry.npmjs.org/@jridgewell/remapping/-/remapping-2.3.5.tgz",
+    "sha256": "70b16782a39ad16672e47c33473559a25bff9640214df91cb9dd153005d71a02",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/resolve-uri",
+    "version": "3.1.2",
+    "url": "https://registry.npmjs.org/@jridgewell/resolve-uri/-/resolve-uri-3.1.2.tgz",
+    "sha256": "db52f9f62558baab13353dd39e3200750fc33e6a129a575b46226f493776e230",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.5.5",
+    "url": "https://registry.npmjs.org/@jridgewell/sourcemap-codec/-/sourcemap-codec-1.5.5.tgz",
+    "sha256": "47ad3b0d20a2e5e31ed65049829440fb1e3d4ac554d93f8040562c1821816585",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@jridgewell/trace-mapping",
+    "version": "0.3.31",
+    "url": "https://registry.npmjs.org/@jridgewell/trace-mapping/-/trace-mapping-0.3.31.tgz",
+    "sha256": "c64c71a119630d5abe8246889edf334b2ca9ddad094e20d623332956b1453ccf",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/jsesc",
+    "version": "2.5.1",
+    "url": "https://registry.npmjs.org/@types/jsesc/-/jsesc-2.5.1.tgz",
+    "sha256": "9fc72849a5074e88d4918a9860b920e02b489bdd8d60111739e153ae2681e6f8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/localforage",
+    "version": "0.0.34",
+    "url": "https://registry.npmjs.org/@types/localforage/-/localforage-0.0.34.tgz",
+    "sha256": "f578d4ff964be6fd1652ba07b9ffe0aa441b3b57f7caf38ffeb138aa2b522591",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/trusted-types",
+    "version": "2.0.7",
+    "url": "https://registry.npmjs.org/@types/trusted-types/-/trusted-types-2.0.7.tgz",
+    "sha256": "28521d6d9bcb45f9527cf45b9346e9e2142e81b17c6518229973df04044941d3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@types/web-bluetooth",
+    "version": "0.0.21",
+    "url": "https://registry.npmjs.org/@types/web-bluetooth/-/web-bluetooth-0.0.21.tgz",
+    "sha256": "4a4f306ca21c82e2dd4af488f32835101e30668463902643bf20ce14b076d5db",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@videojs/http-streaming",
+    "version": "3.17.4",
+    "url": "https://registry.npmjs.org/@videojs/http-streaming/-/http-streaming-3.17.4.tgz",
+    "sha256": "ca9148bde96aa49e78b2c02a657b456c1cb0ab62013fa5d3fffbb6d1bb66f093",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@videojs/vhs-utils",
+    "version": "4.1.1",
+    "url": "https://registry.npmjs.org/@videojs/vhs-utils/-/vhs-utils-4.1.1.tgz",
+    "sha256": "d5241eaa274f482c31d82164dfb600af83e439a1db637a0f157cb18dd2e7f5c8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@videojs/xhr",
+    "version": "2.7.0",
+    "url": "https://registry.npmjs.org/@videojs/xhr/-/xhr-2.7.0.tgz",
+    "sha256": "056b3cca3a18845b30f4682bbed50918488e295052b0d3df390ea3c855bf52bb",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue-macros/common",
+    "version": "3.1.2",
+    "url": "https://registry.npmjs.org/@vue-macros/common/-/common-3.1.2.tgz",
+    "sha256": "b1055410a9ff54db5e9aa2a303ccb6aa6245f3c94c0ba81d5ccbb39141c77f0c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/compiler-core",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/compiler-core/-/compiler-core-3.5.34.tgz",
+    "sha256": "67652441251cb2903d257c65e59d3d64d91fe79fd4a6c8fdfee3d64978bee012",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/compiler-dom",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/compiler-dom/-/compiler-dom-3.5.34.tgz",
+    "sha256": "f948593e55e0e37ae44ec541fd484bf19d601e731ed8208c3a18d2f27903f2c0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/compiler-sfc",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/compiler-sfc/-/compiler-sfc-3.5.34.tgz",
+    "sha256": "e2c2ce8eac7f79cbceaa76a8ab7f894ddaa77f359a07221c2e1435605f0e85eb",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/compiler-ssr",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/compiler-ssr/-/compiler-ssr-3.5.34.tgz",
+    "sha256": "801e83c41bad9af439b473919154fd73286d80e85b7fd854a9bdd2071909f1c2",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-api",
+    "version": "6.6.4",
+    "url": "https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-6.6.4.tgz",
+    "sha256": "635ae91a183f141ae8d3dc82756859632a988946a947626721151fcdf8cfbcc7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-api",
+    "version": "7.7.9",
+    "url": "https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-7.7.9.tgz",
+    "sha256": "0ca13ff0e6327d7f6fa52e87adb747c35eed5fff3887e6f494348ac021e4c57c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-api",
+    "version": "8.1.2",
+    "url": "https://registry.npmjs.org/@vue/devtools-api/-/devtools-api-8.1.2.tgz",
+    "sha256": "5a893ed9b3cb4d8818e7b0e3884c1f4d4fcf80203ac6f568a8449f06893710dd",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-kit",
+    "version": "7.7.9",
+    "url": "https://registry.npmjs.org/@vue/devtools-kit/-/devtools-kit-7.7.9.tgz",
+    "sha256": "a8cba5989aaa57ce665c049bc8c692922ef481f7d8a0f771b733151d89fa2849",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-kit",
+    "version": "8.1.2",
+    "url": "https://registry.npmjs.org/@vue/devtools-kit/-/devtools-kit-8.1.2.tgz",
+    "sha256": "3773951df1999ea07029a9c3637188cd76b9ca1d85a5d756ab17561ef5dac669",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-shared",
+    "version": "7.7.9",
+    "url": "https://registry.npmjs.org/@vue/devtools-shared/-/devtools-shared-7.7.9.tgz",
+    "sha256": "d8350a3a6e689fb85e1b3a9ece2f84bba4c2660d2a9c96133a05ae3123314158",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/devtools-shared",
+    "version": "8.1.2",
+    "url": "https://registry.npmjs.org/@vue/devtools-shared/-/devtools-shared-8.1.2.tgz",
+    "sha256": "72793a333f09f28dca273fbd5f7e5036da56162e51c67ce00b45a7fd926ef048",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/reactivity",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/reactivity/-/reactivity-3.5.34.tgz",
+    "sha256": "b6b3dcb6619e06af742a66288979c5d3c8ddeabc4f42c72567f0da7f695077bd",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/runtime-core",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/runtime-core/-/runtime-core-3.5.34.tgz",
+    "sha256": "f9f610e77cd4e2237085cf116f737e9730a3d5a2e3a7cbb107027f96dd59313e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/runtime-dom",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/runtime-dom/-/runtime-dom-3.5.34.tgz",
+    "sha256": "9e2bba0cd46477021052238e975f49773b7f6b3ab48ab8a54e5a2a88fc1002a3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/server-renderer",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/server-renderer/-/server-renderer-3.5.34.tgz",
+    "sha256": "d88d1f5378c8522e29e0a22a12a8b39c71d93777d5095986f1e22c2427e8f307",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vue/shared",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/@vue/shared/-/shared-3.5.34.tgz",
+    "sha256": "c7812b13e85f91ae5f7836adf42a2e81ff7784bac6b67909703abf9d7e533f1a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vueuse/core",
+    "version": "14.3.0",
+    "url": "https://registry.npmjs.org/@vueuse/core/-/core-14.3.0.tgz",
+    "sha256": "7702af76cee5ee43127e48a708460b5efbe54403c9687c957f2d7a82eb63a948",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vueuse/integrations",
+    "version": "14.3.0",
+    "url": "https://registry.npmjs.org/@vueuse/integrations/-/integrations-14.3.0.tgz",
+    "sha256": "0e4ab5ac05f14e96977198fdefac9ce740a581e47c1bc0425bcc4b35841dad99",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vueuse/metadata",
+    "version": "14.3.0",
+    "url": "https://registry.npmjs.org/@vueuse/metadata/-/metadata-14.3.0.tgz",
+    "sha256": "dc884e72921ea8768fc77fa490fa641cbd429209a4fea85573b769a1f5417a5a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@vueuse/shared",
+    "version": "14.3.0",
+    "url": "https://registry.npmjs.org/@vueuse/shared/-/shared-14.3.0.tgz",
+    "sha256": "f75ee1d3ed9923e3947a80ec5e1eb61a089164059f3f5df4f9357392423d79d7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@xmldom/xmldom",
+    "version": "0.7.13",
+    "url": "https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.7.13.tgz",
+    "sha256": "786afe23facd2be0d1936fcfd9c9288b530178ca510cdbe4f9b2558565dffb49",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "@xmldom/xmldom",
+    "version": "0.8.11",
+    "url": "https://registry.npmjs.org/@xmldom/xmldom/-/xmldom-0.8.11.tgz",
+    "sha256": "1259f75f04b5c38bec1494218488d855254a5067c95871626a00e4114a761aa8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ace-builds",
+    "version": "1.44.0",
+    "url": "https://registry.npmjs.org/ace-builds/-/ace-builds-1.44.0.tgz",
+    "sha256": "a8116a1ec64f7d99a0a0e6003b8dbd0fab158a18716f3520990927bb01d90d14",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "acorn",
+    "version": "8.16.0",
+    "url": "https://registry.npmjs.org/acorn/-/acorn-8.16.0.tgz",
+    "sha256": "8badca0adc02b89807c7f9a530c2cd50b40baab14ade7af53b704f198aabe11e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "aes-decrypter",
+    "version": "4.0.2",
+    "url": "https://registry.npmjs.org/aes-decrypter/-/aes-decrypter-4.0.2.tgz",
+    "sha256": "861a71a963a53ef8825380d57dcff1a9533b249a63c7b4eba3fb15865e35c974",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ast-kit",
+    "version": "2.2.0",
+    "url": "https://registry.npmjs.org/ast-kit/-/ast-kit-2.2.0.tgz",
+    "sha256": "5ecab8debb2bbe78e72eeab01fa47f2f764042d7a568a89a9ad66809173b0962",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ast-walker-scope",
+    "version": "0.8.3",
+    "url": "https://registry.npmjs.org/ast-walker-scope/-/ast-walker-scope-0.8.3.tgz",
+    "sha256": "5f44e30bbfc92470acce26f0a9842801acad3ebfd0c9ab2918177c90aeaeabb9",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "birpc",
+    "version": "2.9.0",
+    "url": "https://registry.npmjs.org/birpc/-/birpc-2.9.0.tgz",
+    "sha256": "0cb9c9ba1ce6b3d0c928a12ef94ad608d460ba02b95665927415686eb3cf58a8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "buffer-from",
+    "version": "1.1.2",
+    "url": "https://registry.npmjs.org/buffer-from/-/buffer-from-1.1.2.tgz",
+    "sha256": "9c2b03d59eca8f463a1927e07273ddaa87785fe3f61626c42b005540e962e343",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "chokidar",
+    "version": "5.0.0",
+    "url": "https://registry.npmjs.org/chokidar/-/chokidar-5.0.0.tgz",
+    "sha256": "45d07ea7d57ee482c733ab3c547cc49edc1423bc231507e41ff99d2711f7f5e3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "combine-errors",
+    "version": "3.0.3",
+    "url": "https://registry.npmjs.org/combine-errors/-/combine-errors-3.0.3.tgz",
+    "sha256": "2b8edf0e9114bc6e6b2c3b2fee1601196d44b60f5ccd7f1054aa1c573a3a6c07",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "commander",
+    "version": "8.3.0",
+    "url": "https://registry.npmjs.org/commander/-/commander-8.3.0.tgz",
+    "sha256": "1b38e65f9229a84060ca5d041a58e3bc1ea374da6d933f9060ca86a67949c10b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "confbox",
+    "version": "0.1.8",
+    "url": "https://registry.npmjs.org/confbox/-/confbox-0.1.8.tgz",
+    "sha256": "5c724e253283101ec70e721e0b917a71bd73c70a3a73e1e0ac5f4ca6ddbb4c82",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "confbox",
+    "version": "0.2.4",
+    "url": "https://registry.npmjs.org/confbox/-/confbox-0.2.4.tgz",
+    "sha256": "6ea8c09484b07ebc936c93e3718f56af6dafe3463553e5c44dc4d0730940e33e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "copy-anything",
+    "version": "4.0.5",
+    "url": "https://registry.npmjs.org/copy-anything/-/copy-anything-4.0.5.tgz",
+    "sha256": "2e9f1a84a71ba6fa31face0f6acdfab1b01b3520c27610c1f56d21fddb885862",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "core-js",
+    "version": "3.48.0",
+    "url": "https://registry.npmjs.org/core-js/-/core-js-3.48.0.tgz",
+    "sha256": "13714574169cd69631cd71b4553ad39be8d9daf430c83ae1b6f15e92fc27ec02",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "core-util-is",
+    "version": "1.0.3",
+    "url": "https://registry.npmjs.org/core-util-is/-/core-util-is-1.0.3.tgz",
+    "sha256": "4430fdc71f2cf3b5e297113b9a692da2d6cff96cf84da00f0ecef5e5a6e74d0c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "csstype",
+    "version": "3.2.3",
+    "url": "https://registry.npmjs.org/csstype/-/csstype-3.2.3.tgz",
+    "sha256": "f3501f8ee1c73f7568fecb22c11231162c0467e59262461da5579519307427a3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "csv-parse",
+    "version": "6.2.1",
+    "url": "https://registry.npmjs.org/csv-parse/-/csv-parse-6.2.1.tgz",
+    "sha256": "a66924cc1926d48cf6cb5fe5d99948a7571c1a6d01ae6d1d93492cb4ee47cabc",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "custom-error-instance",
+    "version": "2.1.1",
+    "url": "https://registry.npmjs.org/custom-error-instance/-/custom-error-instance-2.1.1.tgz",
+    "sha256": "80c63060412a0347affd9c4cc39d3d8a1ad9e5bfd32e8dd4664382d93edc7671",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "d",
+    "version": "1.0.2",
+    "url": "https://registry.npmjs.org/d/-/d-1.0.2.tgz",
+    "sha256": "a48f7b9e98ee8ab9ef1a6aaecbe71879e990fe11e024ff0651ab8a908d65bfd8",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "dayjs",
+    "version": "1.11.20",
+    "url": "https://registry.npmjs.org/dayjs/-/dayjs-1.11.20.tgz",
+    "sha256": "e0a739b8406c01dcb28595caed88ed01e33f74bb48ce6416bafa7fa8d9d81326",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "dom-walk",
+    "version": "0.1.2",
+    "url": "https://registry.npmjs.org/dom-walk/-/dom-walk-0.1.2.tgz",
+    "sha256": "f8b7863eb4919cd34a19399cac81ef1f69b3bc1871dbe99cca40739e5a414d78",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "dompurify",
+    "version": "3.4.12",
+    "url": "https://registry.npmjs.org/dompurify/-/dompurify-3.4.12.tgz",
+    "sha256": "4fd255d4cd435ffc74d59b7ffa8b4a92f8e4a7fc84faf1d0f9d298cd7d741616",
+    "license": "(MPL-2.0 OR Apache-2.0)"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "entities",
+    "version": "7.0.1",
+    "url": "https://registry.npmjs.org/entities/-/entities-7.0.1.tgz",
+    "sha256": "554b7e2a79fa9eda0439714011fa42d77c6829842faa91e022070015bfd483a0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "epubjs",
+    "version": "0.3.93",
+    "url": "https://registry.npmjs.org/epubjs/-/epubjs-0.3.93.tgz",
+    "sha256": "180b33059ca15e2b4f129eb7fef6cae0bf6005c02af5194d13e5cb48378d538f",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "es5-ext",
+    "version": "0.10.64",
+    "url": "https://registry.npmjs.org/es5-ext/-/es5-ext-0.10.64.tgz",
+    "sha256": "e8e64fee8cd0ccc432438b38dd8bfdb18b794fe811badcb045f3da633299349f",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "es6-iterator",
+    "version": "2.0.3",
+    "url": "https://registry.npmjs.org/es6-iterator/-/es6-iterator-2.0.3.tgz",
+    "sha256": "cbd6f6ff4de66edb320b8b35c2e455e84b0c6cb12744eaf6cb32bcba5d308f43",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "es6-symbol",
+    "version": "3.1.4",
+    "url": "https://registry.npmjs.org/es6-symbol/-/es6-symbol-3.1.4.tgz",
+    "sha256": "f93d1eb7e5c6c3fbd74d17e7b04c9e0c69b001c92ef1ba0744f079b2da4b9e40",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "esniff",
+    "version": "2.0.1",
+    "url": "https://registry.npmjs.org/esniff/-/esniff-2.0.1.tgz",
+    "sha256": "1a74e39e5bd3176cf29e7ac641357dbced7a8bf71546b048c63c5260253461c8",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "estree-walker",
+    "version": "2.0.2",
+    "url": "https://registry.npmjs.org/estree-walker/-/estree-walker-2.0.2.tgz",
+    "sha256": "302931e539a9c5568d56634119290c4df9a7bde64a2f2dbc646d6013e3b03c58",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "event-emitter",
+    "version": "0.3.5",
+    "url": "https://registry.npmjs.org/event-emitter/-/event-emitter-0.3.5.tgz",
+    "sha256": "01285fbf386851ffa16974b3a077a314898c09fc52184ac0d4b45281ec0468b1",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "exsolve",
+    "version": "1.0.8",
+    "url": "https://registry.npmjs.org/exsolve/-/exsolve-1.0.8.tgz",
+    "sha256": "b538ed1d659cce367183d8ac176f9fed4162cdc69d48e27c6e6c2fb5751c20e6",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ext",
+    "version": "1.7.0",
+    "url": "https://registry.npmjs.org/ext/-/ext-1.7.0.tgz",
+    "sha256": "81fb698ffc640934d705768061a24f821a66a6db179089f000830e8254601962",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "fdir",
+    "version": "6.5.0",
+    "url": "https://registry.npmjs.org/fdir/-/fdir-6.5.0.tgz",
+    "sha256": "241ddcd9f31e2a1fca405326017dbb8333ce174198e887f0f96387c29f0d365e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "filesize",
+    "version": "11.0.17",
+    "url": "https://registry.npmjs.org/filesize/-/filesize-11.0.17.tgz",
+    "sha256": "9cf895c7b70f2617ed2f722be751e6e36328040eeea1a921f53dc75384e3d99d",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "focus-trap",
+    "version": "8.0.0",
+    "url": "https://registry.npmjs.org/focus-trap/-/focus-trap-8.0.0.tgz",
+    "sha256": "196fe0f17c11ffd595f3bef08b87e1f4014eddd9e5ef48237a93c1f59c799c77",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "global",
+    "version": "4.4.0",
+    "url": "https://registry.npmjs.org/global/-/global-4.4.0.tgz",
+    "sha256": "5dfb46d10f14d7d25b6455aed2d9b11573d01de08d5815234b23ecaf3a8ab0a8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "graceful-fs",
+    "version": "4.2.11",
+    "url": "https://registry.npmjs.org/graceful-fs/-/graceful-fs-4.2.11.tgz",
+    "sha256": "3961374aa161e6fed80d6f4b6aaf2fb7eafd2c9e5be34e865b375f0114dd099c",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "hookable",
+    "version": "5.5.3",
+    "url": "https://registry.npmjs.org/hookable/-/hookable-5.5.3.tgz",
+    "sha256": "efbce2f36696b53c720239b1348ab4adf001a76b24c06ad0ce8421304f78aaf3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "immediate",
+    "version": "3.0.6",
+    "url": "https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz",
+    "sha256": "98c792f39650b00818c05dcc407902034dc4092f368596b37658d44f28739d11",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "inherits",
+    "version": "2.0.4",
+    "url": "https://registry.npmjs.org/inherits/-/inherits-2.0.4.tgz",
+    "sha256": "d94dbc6c1bb3c5ac0fb12a73ade187108fc60de273a1b754f55044eb5e24afaf",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-function",
+    "version": "1.0.2",
+    "url": "https://registry.npmjs.org/is-function/-/is-function-1.0.2.tgz",
+    "sha256": "92a86880860081d009993d0990ec48842cfd46b0fe905c45cdc3acfdac1bf6d2",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-stream",
+    "version": "2.0.1",
+    "url": "https://registry.npmjs.org/is-stream/-/is-stream-2.0.1.tgz",
+    "sha256": "3501ff72a20b78f1a2170a4982d82d9a71d16b99a935bec9787f1c486d61b6d7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "is-what",
+    "version": "5.5.0",
+    "url": "https://registry.npmjs.org/is-what/-/is-what-5.5.0.tgz",
+    "sha256": "90d66ccd84235a516a89d576fff76e9c97541fdd11cb9542d957c66b8bb7fa6e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "isarray",
+    "version": "1.0.0",
+    "url": "https://registry.npmjs.org/isarray/-/isarray-1.0.0.tgz",
+    "sha256": "e23c76f14f5222e07e39d89858b61e8e33f96956de9e0df3659cbdf8db950c87",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "js-base64",
+    "version": "3.7.8",
+    "url": "https://registry.npmjs.org/js-base64/-/js-base64-3.7.8.tgz",
+    "sha256": "c99d10cce779f0a58ff38fb9d5c0725c379650ea0c0da83bc8fa56468caa2120",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "jsesc",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/jsesc/-/jsesc-3.1.0.tgz",
+    "sha256": "0c712225ccca9a70bf83f2ac2f52a268c858c7df3b3df196f1623239d80d3c09",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "json5",
+    "version": "2.2.3",
+    "url": "https://registry.npmjs.org/json5/-/json5-2.2.3.tgz",
+    "sha256": "08afb33db600d11fc89b98fac4054f19d5d3e0fe527063116150e1ecc2d2377b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "jszip",
+    "version": "3.10.1",
+    "url": "https://registry.npmjs.org/jszip/-/jszip-3.10.1.tgz",
+    "sha256": "5117f4a2a645aeb307bf3b829c575ad58135cc97e75291e594532ab5b5b21b23",
+    "license": "(MIT OR GPL-3.0-or-later)"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "jwt-decode",
+    "version": "4.0.0",
+    "url": "https://registry.npmjs.org/jwt-decode/-/jwt-decode-4.0.0.tgz",
+    "sha256": "d16dfbf80fa1f084be989d790e89c496cb71ec3f96c278fbbe4801a5ccb4e6eb",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "katex",
+    "version": "0.16.28",
+    "url": "https://registry.npmjs.org/katex/-/katex-0.16.28.tgz",
+    "sha256": "bd5ba27f5080a92011bfd8b575125432c9cbe7fdda84cc3305c8323af22a3aa3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lie",
+    "version": "3.1.1",
+    "url": "https://registry.npmjs.org/lie/-/lie-3.1.1.tgz",
+    "sha256": "b4062624f3304afa27c85620f20566a110e90c27f1118bd0951ab894412f9682",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lie",
+    "version": "3.3.0",
+    "url": "https://registry.npmjs.org/lie/-/lie-3.3.0.tgz",
+    "sha256": "2db8461cd4a10e2fc3588c8c55da34d33465ff81cc19c72416bbcaec7ee6a36e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "local-pkg",
+    "version": "1.1.2",
+    "url": "https://registry.npmjs.org/local-pkg/-/local-pkg-1.1.2.tgz",
+    "sha256": "388a6188d1596f8e1356f03bff3428c64c8d1a01a03359f682a7791421738d66",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "localforage",
+    "version": "1.10.0",
+    "url": "https://registry.npmjs.org/localforage/-/localforage-1.10.0.tgz",
+    "sha256": "f70d6ef3e2af224c6fe7f4f3cc46b63fd4e9f54e495d421197bfce8865cb2547",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash-es",
+    "version": "4.18.1",
+    "url": "https://registry.npmjs.org/lodash-es/-/lodash-es-4.18.1.tgz",
+    "sha256": "b0c810e5cd4cd580ed7b18fc71384b9a80c151dc5c85b1729bd656a49e3f16f8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash._baseiteratee",
+    "version": "4.7.0",
+    "url": "https://registry.npmjs.org/lodash._baseiteratee/-/lodash._baseiteratee-4.7.0.tgz",
+    "sha256": "7a07499978b53aa851942f593048e8e7d1027ef87fefe852ad077b2293c2a11c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash._basetostring",
+    "version": "4.12.0",
+    "url": "https://registry.npmjs.org/lodash._basetostring/-/lodash._basetostring-4.12.0.tgz",
+    "sha256": "4150cd52ca267ce534f071e4a8bf33f408ae433a20c4c14c3332a23040e02194",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash._baseuniq",
+    "version": "4.6.0",
+    "url": "https://registry.npmjs.org/lodash._baseuniq/-/lodash._baseuniq-4.6.0.tgz",
+    "sha256": "9c2b06c2335bc6cb20c23fec8d62f37e03b0f223ecbc14e246f333e38a2865bf",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash._createset",
+    "version": "4.0.3",
+    "url": "https://registry.npmjs.org/lodash._createset/-/lodash._createset-4.0.3.tgz",
+    "sha256": "89b824ddf96a94e612d4848d93f9c97d73f7050aaca19f12ed94db6b0a23e3a4",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash._root",
+    "version": "3.0.1",
+    "url": "https://registry.npmjs.org/lodash._root/-/lodash._root-3.0.1.tgz",
+    "sha256": "bb5c01a55f74f3f2168f471bc1003f35905d0861d0c7d5e6d2e628d3af7b5b91",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash._stringtopath",
+    "version": "4.8.0",
+    "url": "https://registry.npmjs.org/lodash._stringtopath/-/lodash._stringtopath-4.8.0.tgz",
+    "sha256": "c8e9c1a86cd627b682205942046199a1cc7df2933f2fa2668e65b3712d5616ef",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash.throttle",
+    "version": "4.1.1",
+    "url": "https://registry.npmjs.org/lodash.throttle/-/lodash.throttle-4.1.1.tgz",
+    "sha256": "1fc83367c8959627885a11258ed7ae4f87ae3d845705e9ea8631099517cbafcd",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash.uniqby",
+    "version": "4.5.0",
+    "url": "https://registry.npmjs.org/lodash.uniqby/-/lodash.uniqby-4.5.0.tgz",
+    "sha256": "d151d515f7fa245d35223c22369aaa612b91ee4434bf6deff04d2dd999a02cef",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "lodash",
+    "version": "4.17.23",
+    "url": "https://registry.npmjs.org/lodash/-/lodash-4.17.23.tgz",
+    "sha256": "9aba685f4b44d7a8e778cdf7085e9512143dabd78812df40e258375e1e8dceb4",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "m3u8-parser",
+    "version": "7.2.0",
+    "url": "https://registry.npmjs.org/m3u8-parser/-/m3u8-parser-7.2.0.tgz",
+    "sha256": "e87f96d16114f04087ffad30c694d7a0e5aac66484d7a6714d0b3db4256b8a1a",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "magic-string-ast",
+    "version": "1.0.3",
+    "url": "https://registry.npmjs.org/magic-string-ast/-/magic-string-ast-1.0.3.tgz",
+    "sha256": "5fd239a83c174e0a4ced84eabe1ec5e0819341bd9461269059fb75eaf5171877",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "magic-string",
+    "version": "0.30.21",
+    "url": "https://registry.npmjs.org/magic-string/-/magic-string-0.30.21.tgz",
+    "sha256": "fa49762567dca44e8ccf327f365d250e04c482bf7a4ed0ae7d03659b09ac656f",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "marked-katex-extension",
+    "version": "5.1.8",
+    "url": "https://registry.npmjs.org/marked-katex-extension/-/marked-katex-extension-5.1.8.tgz",
+    "sha256": "5b4137990ad1b3bbb6ebc66b8551f93b7499712dc838c463eb9069b537091df2",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "marked",
+    "version": "18.0.3",
+    "url": "https://registry.npmjs.org/marked/-/marked-18.0.3.tgz",
+    "sha256": "8078c9cf29371a863f52ca5199b3682e070c0a6833b16981dfa68e53435d8fed",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "marks-pane",
+    "version": "1.0.9",
+    "url": "https://registry.npmjs.org/marks-pane/-/marks-pane-1.0.9.tgz",
+    "sha256": "db081b29beabd8c21be5b58e95f652c69f9d2f2439445ae8a5ce17d5b738cbb3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "material-icons",
+    "version": "1.13.14",
+    "url": "https://registry.npmjs.org/material-icons/-/material-icons-1.13.14.tgz",
+    "sha256": "31196d01fc9f0615eb35bd0c51a40a2248351268432c5939fe8a2ebee21aa599",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "min-document",
+    "version": "2.19.2",
+    "url": "https://registry.npmjs.org/min-document/-/min-document-2.19.2.tgz",
+    "sha256": "e7c0365277381277c46569eb78409029b6b23de2d93871526efa63b39664f10c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mitt",
+    "version": "3.0.1",
+    "url": "https://registry.npmjs.org/mitt/-/mitt-3.0.1.tgz",
+    "sha256": "2ef69c669574ad5b86fdb8b30aed8c8c1705931f19a68bc4b1b234c6d26d7306",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mlly",
+    "version": "1.8.2",
+    "url": "https://registry.npmjs.org/mlly/-/mlly-1.8.2.tgz",
+    "sha256": "74b820e74909a6eb6378e03139bfa2d1c2a6660d16cfd83e1a00f71e89ac7ad7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mpd-parser",
+    "version": "1.3.1",
+    "url": "https://registry.npmjs.org/mpd-parser/-/mpd-parser-1.3.1.tgz",
+    "sha256": "081be84b82d3fa007f0453e159c5215c4b1bcc9843219214e123cf7cc8844c7d",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "muggle-string",
+    "version": "0.4.1",
+    "url": "https://registry.npmjs.org/muggle-string/-/muggle-string-0.4.1.tgz",
+    "sha256": "626315ee7cc1981c08139999aba9afa694b67aa9d659822f8b53b9e358278067",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "mux.js",
+    "version": "7.1.0",
+    "url": "https://registry.npmjs.org/mux.js/-/mux.js-7.1.0.tgz",
+    "sha256": "2334b5a7d622a2dde69137037e996a28c4f867549540dcb531956e98cca4a677",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "nanoid",
+    "version": "3.3.16",
+    "url": "https://registry.npmjs.org/nanoid/-/nanoid-3.3.16.tgz",
+    "sha256": "42b7f772b6df95f32aab9a2aab1ef6209a0883fd1cbb410f659d0cd61c8ff4b6",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "next-tick",
+    "version": "1.1.0",
+    "url": "https://registry.npmjs.org/next-tick/-/next-tick-1.1.0.tgz",
+    "sha256": "f29d4d707449588c7200d1d4d05286fd3b8c0f63ad2e595f9bcd011c8d0ed755",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "normalize.css",
+    "version": "8.0.1",
+    "url": "https://registry.npmjs.org/normalize.css/-/normalize.css-8.0.1.tgz",
+    "sha256": "5cc172e0d5d062bc2a1a4bf85443e2eb260d3720e16527a0c1ac03b642f1de39",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pako",
+    "version": "1.0.11",
+    "url": "https://registry.npmjs.org/pako/-/pako-1.0.11.tgz",
+    "sha256": "0d4028dc0352a740c30cbfd772917f2744986d42bfa0b06ec7642bffe7ad3941",
+    "license": "(MIT AND Zlib)"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "path-webpack",
+    "version": "0.0.3",
+    "url": "https://registry.npmjs.org/path-webpack/-/path-webpack-0.0.3.tgz",
+    "sha256": "bf7dcd4a824b4a75a56b188c49361fa49e015f489a427fb5dda4a57cf0cdfa29",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pathe",
+    "version": "2.0.3",
+    "url": "https://registry.npmjs.org/pathe/-/pathe-2.0.3.tgz",
+    "sha256": "6e3b73bc5dbb7f8a108ff5d8459b07da04062e822c662339416525510696df36",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "perfect-debounce",
+    "version": "1.0.0",
+    "url": "https://registry.npmjs.org/perfect-debounce/-/perfect-debounce-1.0.0.tgz",
+    "sha256": "cd1661552373ede17a3468b99f8e0322b0997651294ee9b2f7a8c78d4904b7ae",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "perfect-debounce",
+    "version": "2.1.0",
+    "url": "https://registry.npmjs.org/perfect-debounce/-/perfect-debounce-2.1.0.tgz",
+    "sha256": "2728cf47733e777bcb5c45c643832e8c7aa5185cb61403ea14cbeaa71673d156",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "picocolors",
+    "version": "1.1.1",
+    "url": "https://registry.npmjs.org/picocolors/-/picocolors-1.1.1.tgz",
+    "sha256": "d3aedb2807967b7eb37fd11b03b7e3701e725af79c650d0812ff7213f8f882d9",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "picomatch",
+    "version": "4.0.4",
+    "url": "https://registry.npmjs.org/picomatch/-/picomatch-4.0.4.tgz",
+    "sha256": "515b5ab666558ed9a117483a310892aede54a68dd78f2d8db6604513e578571c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pinia",
+    "version": "3.0.4",
+    "url": "https://registry.npmjs.org/pinia/-/pinia-3.0.4.tgz",
+    "sha256": "3d1767e72abfa1bcd68c05435b1716d4af5f69c6bacb14f588537c9c22ade638",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pkcs7",
+    "version": "1.0.4",
+    "url": "https://registry.npmjs.org/pkcs7/-/pkcs7-1.0.4.tgz",
+    "sha256": "857ae8a82c10061a6d4e2f9ad40b9298f40175409eb71362a957057c61f389e9",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pkg-types",
+    "version": "1.3.1",
+    "url": "https://registry.npmjs.org/pkg-types/-/pkg-types-1.3.1.tgz",
+    "sha256": "d32e2e9cb1ee0afae285d7770f1d471cea39e4e4a8f21f910fffd2d98fda8998",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pkg-types",
+    "version": "2.3.1",
+    "url": "https://registry.npmjs.org/pkg-types/-/pkg-types-2.3.1.tgz",
+    "sha256": "4a3bfe86d4a2cc13705f01e38805b15fb5bbea7213903b89db8bc4a173cf632f",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "postcss",
+    "version": "8.5.18",
+    "url": "https://registry.npmjs.org/postcss/-/postcss-8.5.18.tgz",
+    "sha256": "938086929e850665b2a958c1e4fbcffe9e62b426cfdae888d3489f3e5e88ecda",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "pretty-bytes",
+    "version": "7.1.0",
+    "url": "https://registry.npmjs.org/pretty-bytes/-/pretty-bytes-7.1.0.tgz",
+    "sha256": "cca7b44d60fe408839f95b4ec3eac176648c7b032b5a9118d900f1cdd33d00b9",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "process-nextick-args",
+    "version": "2.0.1",
+    "url": "https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz",
+    "sha256": "425bf8c725d23bc5ac76bcedd10d9cdbbd6354c7273dd7def44417cfbca8889b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "process",
+    "version": "0.11.10",
+    "url": "https://registry.npmjs.org/process/-/process-0.11.10.tgz",
+    "sha256": "7c10569b3c9cb056152ad630d40f9f4fcc321a0013c2bb8384f036aaa674e6bb",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "proper-lockfile",
+    "version": "4.1.2",
+    "url": "https://registry.npmjs.org/proper-lockfile/-/proper-lockfile-4.1.2.tgz",
+    "sha256": "fd78914ba57caecbedbb928fb369510b01fa32e1c0fbca7b63ca16623a7a8968",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "qrcode.vue",
+    "version": "3.9.1",
+    "url": "https://registry.npmjs.org/qrcode.vue/-/qrcode.vue-3.9.1.tgz",
+    "sha256": "1729db974ccafc004e9db529adec99a9735dee70722a866b860d6872d531ece6",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "quansync",
+    "version": "0.2.11",
+    "url": "https://registry.npmjs.org/quansync/-/quansync-0.2.11.tgz",
+    "sha256": "880f9cc8423194bcc7dc4b70a6b9f29b3bbae03a0a98cd22ee87721bd4ba039b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "querystringify",
+    "version": "2.2.0",
+    "url": "https://registry.npmjs.org/querystringify/-/querystringify-2.2.0.tgz",
+    "sha256": "fbb07a2a8c58d951fbc574c0179034c07ffc295c31f6b4e3c6d90f3adc2a6bfa",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "readable-stream",
+    "version": "2.3.8",
+    "url": "https://registry.npmjs.org/readable-stream/-/readable-stream-2.3.8.tgz",
+    "sha256": "1648613948f68ac9cbbe8f72a3f93a67ecdb862ffb57946a2c0bbb5a1479a532",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "readdirp",
+    "version": "5.0.0",
+    "url": "https://registry.npmjs.org/readdirp/-/readdirp-5.0.0.tgz",
+    "sha256": "01ecd9d6bf8fdb4b8c462b23d1d8f69604841050ac4316e6fe67967a62b00407",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "requires-port",
+    "version": "1.0.0",
+    "url": "https://registry.npmjs.org/requires-port/-/requires-port-1.0.0.tgz",
+    "sha256": "6150769f202060d925a510d13afa2fbf0b1154bb59ccc766935719ff1605c6e2",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "retry",
+    "version": "0.12.0",
+    "url": "https://registry.npmjs.org/retry/-/retry-0.12.0.tgz",
+    "sha256": "df61c6d197aadc6ab17b489103533bbb0223413558d4222411c162155c30b428",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "rfdc",
+    "version": "1.4.1",
+    "url": "https://registry.npmjs.org/rfdc/-/rfdc-1.4.1.tgz",
+    "sha256": "559af1871d927b198ddfa472da35839ba31b01fdf4645206aae279cab91d566a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "safe-buffer",
+    "version": "5.1.2",
+    "url": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.1.2.tgz",
+    "sha256": "e09206c60fccafb952c854af7629cbb031a98d6da2e143fb3aa3c8a48402aa22",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "scule",
+    "version": "1.3.0",
+    "url": "https://registry.npmjs.org/scule/-/scule-1.3.0.tgz",
+    "sha256": "900aa1856e902a53de587ba5e302e188b060ddc854691610045e3c2a8b01f8d7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "setimmediate",
+    "version": "1.0.5",
+    "url": "https://registry.npmjs.org/setimmediate/-/setimmediate-1.0.5.tgz",
+    "sha256": "5cb9fc22698364ed42c02d6aa3dc50ffeafa68452ae84699672e3dfd74922c9e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "signal-exit",
+    "version": "3.0.7",
+    "url": "https://registry.npmjs.org/signal-exit/-/signal-exit-3.0.7.tgz",
+    "sha256": "439623fa6aab91600615ec757eaa137fcab40d3b35dda38df7444c15678f20a8",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "source-map-js",
+    "version": "1.2.1",
+    "url": "https://registry.npmjs.org/source-map-js/-/source-map-js-1.2.1.tgz",
+    "sha256": "f126a6f9fca487a43219d8cb8c3a955279187a966119d548eb5cd47e999d4853",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "speakingurl",
+    "version": "14.0.1",
+    "url": "https://registry.npmjs.org/speakingurl/-/speakingurl-14.0.1.tgz",
+    "sha256": "e82f6a09b4ec30b0ec15dba84d817f8027a463d5f7a35d0362631251426c1973",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "string_decoder",
+    "version": "1.1.1",
+    "url": "https://registry.npmjs.org/string_decoder/-/string_decoder-1.1.1.tgz",
+    "sha256": "af8262434508fa8292407f7fef4690d19eabb73387ca230b41f2a1155216963a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "superjson",
+    "version": "2.2.6",
+    "url": "https://registry.npmjs.org/superjson/-/superjson-2.2.6.tgz",
+    "sha256": "b2bed765e23f7bc2f655c106eaaa48afec6fdae1ee10d8da8b6650fa91132898",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "tabbable",
+    "version": "6.5.0",
+    "url": "https://registry.npmjs.org/tabbable/-/tabbable-6.5.0.tgz",
+    "sha256": "4f017b2a4cf6395505f6cc5182a7053230e15afe27d6135c7e86794cd9c3e7f7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "tinyglobby",
+    "version": "0.2.16",
+    "url": "https://registry.npmjs.org/tinyglobby/-/tinyglobby-0.2.16.tgz",
+    "sha256": "e7d5e0ed2de8716e82b0519307fbaa94f399efd9fad3b70ff1583fe9609c1404",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "tus-js-client",
+    "version": "4.3.1",
+    "url": "https://registry.npmjs.org/tus-js-client/-/tus-js-client-4.3.1.tgz",
+    "sha256": "919f46808b2c689be9214df5c0f21879bee4a4599b34e212ada8f14de1db9bc0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "type",
+    "version": "2.7.3",
+    "url": "https://registry.npmjs.org/type/-/type-2.7.3.tgz",
+    "sha256": "9e51c7845851dcc9bcb6588aeab2393664002e323220417e9565d709f68ef284",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "typescript",
+    "version": "5.9.3",
+    "url": "https://registry.npmjs.org/typescript/-/typescript-5.9.3.tgz",
+    "sha256": "10e108c9cf7d5f2879053dff18515fb405abf2ccef63eaaf017d9c571687a1d3",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "ufo",
+    "version": "1.6.4",
+    "url": "https://registry.npmjs.org/ufo/-/ufo-1.6.4.tgz",
+    "sha256": "b060e20d485ef8f6a8b9d58dc0fb28e8b9607dfeabf2b6007a73e60f012e6ab0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unplugin-utils",
+    "version": "0.3.1",
+    "url": "https://registry.npmjs.org/unplugin-utils/-/unplugin-utils-0.3.1.tgz",
+    "sha256": "928aaa2fc5e5dd1049a9cf5f99bc99938537d0bfd4255632b3b4481428d96da8",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "unplugin",
+    "version": "3.0.0",
+    "url": "https://registry.npmjs.org/unplugin/-/unplugin-3.0.0.tgz",
+    "sha256": "3ad1e75507569904b446564acd4497fc3bc6ebf915cdf41d1d4afc4450c71a9b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "url-parse",
+    "version": "1.5.10",
+    "url": "https://registry.npmjs.org/url-parse/-/url-parse-1.5.10.tgz",
+    "sha256": "714aa16ce764f7d51a4a35afe13ad813b948a1ea1b3d4dc49d1407c45d2e080a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "utif",
+    "version": "3.1.0",
+    "url": "https://registry.npmjs.org/utif/-/utif-3.1.0.tgz",
+    "sha256": "30104fa81f0556b5b60fd5f9695a51e45b48f64abb5226977d02490072128f8a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "util-deprecate",
+    "version": "1.0.2",
+    "url": "https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz",
+    "sha256": "79a1de983c1b393180c47456d6b73caab278a00ea6e37d5c6675f2dcdec2a3e5",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "video.js",
+    "version": "8.23.7",
+    "url": "https://registry.npmjs.org/video.js/-/video.js-8.23.7.tgz",
+    "sha256": "9858e0593675a418c41a4ae7a14e1dc23e4f1268d0ac5e809036637ff0a11050",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "videojs-contrib-quality-levels",
+    "version": "4.1.0",
+    "url": "https://registry.npmjs.org/videojs-contrib-quality-levels/-/videojs-contrib-quality-levels-4.1.0.tgz",
+    "sha256": "ce1fac889a5378e1df3892926b5944c508c4b97d166c336d43c90c5e98a694bb",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "videojs-font",
+    "version": "4.2.0",
+    "url": "https://registry.npmjs.org/videojs-font/-/videojs-font-4.2.0.tgz",
+    "sha256": "35898364d71330db0903336743e0e6b2e1f4007c2bc533c010f4e55999a92f51",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "videojs-hotkeys",
+    "version": "0.2.30",
+    "url": "https://registry.npmjs.org/videojs-hotkeys/-/videojs-hotkeys-0.2.30.tgz",
+    "sha256": "5352252e2c5901800ef3985bbe8761ca3c5d8173cbbda005a134343b0be0d501",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "videojs-mobile-ui",
+    "version": "1.2.5",
+    "url": "https://registry.npmjs.org/videojs-mobile-ui/-/videojs-mobile-ui-1.2.5.tgz",
+    "sha256": "ac0bafef2236324ddb0cfdc36c7f7f5042ea7dde0b7b34c7dc95b97bef7ca0b3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "videojs-vtt.js",
+    "version": "0.15.5",
+    "url": "https://registry.npmjs.org/videojs-vtt.js/-/videojs-vtt.js-0.15.5.tgz",
+    "sha256": "b72deabc5313532ba2aa3701f99f4c92c19ed4afb5e32d45e9d298fa88a5f68b",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vue-i18n",
+    "version": "11.4.2",
+    "url": "https://registry.npmjs.org/vue-i18n/-/vue-i18n-11.4.2.tgz",
+    "sha256": "38c6d3456be2190bc560ec09a23f81afd3fe177c97ef1d0615343eef671847ce",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vue-lazyload",
+    "version": "3.0.0",
+    "url": "https://registry.npmjs.org/vue-lazyload/-/vue-lazyload-3.0.0.tgz",
+    "sha256": "15bb421b844de1776d4be08bb776b4daeb45e552fa585affee386495857caa87",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vue-reader",
+    "version": "1.3.4",
+    "url": "https://registry.npmjs.org/vue-reader/-/vue-reader-1.3.4.tgz",
+    "sha256": "811fe0277c2d914b6fc8841757997e18ecd092dba825c8e9a05b9bca5fb309da",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vue-router",
+    "version": "5.0.7",
+    "url": "https://registry.npmjs.org/vue-router/-/vue-router-5.0.7.tgz",
+    "sha256": "95bc24747b02e2fdd2d58277aee4a474b4334aa6da77740fc6cc73a8226dcd22",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vue-toastification",
+    "version": "2.0.0-rc.5",
+    "url": "https://registry.npmjs.org/vue-toastification/-/vue-toastification-2.0.0-rc.5.tgz",
+    "sha256": "35b7d50db761c37bb1052d6f7c58c273e9189e216ad344e697d73021905ef0e1",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "vue",
+    "version": "3.5.34",
+    "url": "https://registry.npmjs.org/vue/-/vue-3.5.34.tgz",
+    "sha256": "29298f63d27eecf20aa81d8f800dd898b509fc8d3288f1be2de9de6e7d49ac98",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "webpack-virtual-modules",
+    "version": "0.6.2",
+    "url": "https://registry.npmjs.org/webpack-virtual-modules/-/webpack-virtual-modules-0.6.2.tgz",
+    "sha256": "9506996a90d4cf9ed547a0459884e4eb8e391e6b9512f23d137feafe697ab719",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "npm",
+    "name": "yaml",
+    "version": "2.9.0",
+    "url": "https://registry.npmjs.org/yaml/-/yaml-2.9.0.tgz",
+    "sha256": "008fa204cb1ba700e0272ba045abbf09a6ffe63456e8146ba97cac6c2ad1ef91",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/asdine/storm/v3",
+    "version": "v3.2.1",
+    "url": "https://proxy.golang.org/github.com/asdine/storm/v3/@v/v3.2.1.zip",
+    "sha256": "73258dc8fa8ab5bb3c6521a7e60dd64496cb4b0404e9b4d7a7d91e1581a2aea1",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/asticode/go-astisub",
+    "version": "v0.42.0",
+    "url": "https://proxy.golang.org/github.com/asticode/go-astisub/@v/v0.42.0.zip",
+    "sha256": "c389b4d4ffc91905cb5eab3106e25a8fa5dc6801252d4c0a05f4b9dc1bfcf3c0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/disintegration/imaging",
+    "version": "v1.6.2",
+    "url": "https://proxy.golang.org/github.com/disintegration/imaging/@v/v1.6.2.zip",
+    "sha256": "2934e7bace3c8c0b1b4a07144197e8720b9ffbe922600e3a3c764f77792ac7c4",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsoprea/go-exif/v3",
+    "version": "v3.0.1",
+    "url": "https://proxy.golang.org/github.com/dsoprea/go-exif/v3/@v/v3.0.1.zip",
+    "sha256": "a9fa9043d8aaa982aa5f289c19f4d7601e37261cecf195b5fce6e54badffd161",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/flynn/go-shlex",
+    "version": "v0.0.0-20150515145356-3f9db97f8568",
+    "url": "https://proxy.golang.org/github.com/flynn/go-shlex/@v/v0.0.0-20150515145356-3f9db97f8568.zip",
+    "sha256": "ea68a1d391e59ebc04ce986b88e000327bb141e5e8e80ef93af950bca42bb4cc",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/golang-jwt/jwt/v5",
+    "version": "v5.3.1",
+    "url": "https://proxy.golang.org/github.com/golang-jwt/jwt/v5/@v/v5.3.1.zip",
+    "sha256": "5c9a74494e2bc746cee56558b5473252af5767f7ea4044caa9ea0fa2a056fec7",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/gorilla/mux",
+    "version": "v1.8.1",
+    "url": "https://proxy.golang.org/github.com/gorilla/mux/@v/v1.8.1.zip",
+    "sha256": "728243623caa67f64e4a0b6c59dde3f762918d9e729266167ba46d8df56c193a",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/gorilla/websocket",
+    "version": "v1.5.3",
+    "url": "https://proxy.golang.org/github.com/gorilla/websocket/@v/v1.5.3.zip",
+    "sha256": "dbbd31dd0f08548c5dc43e4c2f12bbba66abff5252b224b1cd06afbb72783a76",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/jellydator/ttlcache/v3",
+    "version": "v3.4.1",
+    "url": "https://proxy.golang.org/github.com/jellydator/ttlcache/v3/@v/v3.4.1.zip",
+    "sha256": "486223b9991aa002512e87b68f2db74fad86aff9002bf2ee04b19f19446ce31b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/maruel/natural",
+    "version": "v1.3.0",
+    "url": "https://proxy.golang.org/github.com/maruel/natural/@v/v1.3.0.zip",
+    "sha256": "2abea434a97d45807d30b11dcd39cf8daedde137aed4181f83abc33b52454c48",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/marusama/semaphore/v2",
+    "version": "v2.5.0",
+    "url": "https://proxy.golang.org/github.com/marusama/semaphore/v2/@v/v2.5.0.zip",
+    "sha256": "ea2de90c4040a064c7cf9785fdaf4654cac9e1325f621a3f983a9a7972fed80d",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/mholt/archives",
+    "version": "v0.1.5",
+    "url": "https://proxy.golang.org/github.com/mholt/archives/@v/v0.1.5.zip",
+    "sha256": "634be5320d8da86e249cf0dcf01f00f6842651fb515f4519f0fb8a4c3e779254",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/mitchellh/go-homedir",
+    "version": "v1.1.0",
+    "url": "https://proxy.golang.org/github.com/mitchellh/go-homedir/@v/v1.1.0.zip",
+    "sha256": "fffec361fc7e776bb71433560c285ee2982d2c140b8f5bfba0db6033c0ade184",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/redis/go-redis/v9",
+    "version": "v9.21.0",
+    "url": "https://proxy.golang.org/github.com/redis/go-redis/v9/@v/v9.21.0.zip",
+    "sha256": "1f39648fba55e7fb4afdbe85fa62b87d73ca1f3aa5f86c6a2fae58e95ec1be20",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/samber/lo",
+    "version": "v1.53.0",
+    "url": "https://proxy.golang.org/github.com/samber/lo/@v/v1.53.0.zip",
+    "sha256": "4969cf0094a1736a16ca0f89c42dea92369ba0ebacdbd9b22f1299ff7fe1f579",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/shirou/gopsutil/v4",
+    "version": "v4.26.6",
+    "url": "https://proxy.golang.org/github.com/shirou/gopsutil/v4/@v/v4.26.6.zip",
+    "sha256": "76049a616fbe980670f733d430a1a3d4ee5d585cf22459fff9ae3b3b902936c4",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/spf13/afero",
+    "version": "v1.15.0",
+    "url": "https://proxy.golang.org/github.com/spf13/afero/@v/v1.15.0.zip",
+    "sha256": "d03a0bbce87eeaa1c23f0c0276707bb2d59f46efee875d7d7f1d570201be6e1f",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/spf13/cobra",
+    "version": "v1.10.2",
+    "url": "https://proxy.golang.org/github.com/spf13/cobra/@v/v1.10.2.zip",
+    "sha256": "a00aae6fcd631e0fde52c98604452ff70e1b73c3b8a560d68db15aff5e26872d",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/spf13/pflag",
+    "version": "v1.0.10",
+    "url": "https://proxy.golang.org/github.com/spf13/pflag/@v/v1.0.10.zip",
+    "sha256": "a246b8c9d3daa87d6c634cdfee1bdf7fa53d5817eeef4fa0c6da43edd12de4ca",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/spf13/viper",
+    "version": "v1.21.0",
+    "url": "https://proxy.golang.org/github.com/spf13/viper/@v/v1.21.0.zip",
+    "sha256": "4096e4ccdbb74027c49f0dfede6d67193053b0d1c1ecce57543cf3dacc7b249e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/stretchr/testify",
+    "version": "v1.11.1",
+    "url": "https://proxy.golang.org/github.com/stretchr/testify/@v/v1.11.1.zip",
+    "sha256": "b7325b561ead5304b72b9f32aebc871ff49b3823667d530a49fd6c8f3adfc96e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/tomasen/realip",
+    "version": "v0.0.0-20180522021738-f0c99a92ddce",
+    "url": "https://proxy.golang.org/github.com/tomasen/realip/@v/v0.0.0-20180522021738-f0c99a92ddce.zip",
+    "sha256": "cfb071871db31d0262d51bef042aa16f516a12325cd8985bf9d849d8e307320e",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.etcd.io/bbolt",
+    "version": "v1.5.0",
+    "url": "https://proxy.golang.org/go.etcd.io/bbolt/@v/v1.5.0.zip",
+    "sha256": "2c350ca36afba707b917529a8049b001c71915c99c152d5e2600ed4bac6fbc37",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/crypto",
+    "version": "v0.54.0",
+    "url": "https://proxy.golang.org/golang.org/x/crypto/@v/v0.54.0.zip",
+    "sha256": "ecf4030c1c6b55b897826b95f01d7416cf2785b4675b0f9ac218ddf754a03abb",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/image",
+    "version": "v0.44.0",
+    "url": "https://proxy.golang.org/golang.org/x/image/@v/v0.44.0.zip",
+    "sha256": "ccb7fe13e4cc254340fa6c8f077bbf5754a2ff03fab7f9b91c08b7a7199e757a",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/text",
+    "version": "v0.40.0",
+    "url": "https://proxy.golang.org/golang.org/x/text/@v/v0.40.0.zip",
+    "sha256": "07757384728d0f52dd85c1f3f163405e6396b2b0fb7eb7d6b610f2a711d69ee3",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "gopkg.in/natefinch/lumberjack.v2",
+    "version": "v2.2.1",
+    "url": "https://proxy.golang.org/gopkg.in/natefinch/lumberjack.v2/@v/v2.2.1.zip",
+    "sha256": "e28804b050e7debf4f5b2dd8d241d804f5d592d0519b6e7a3dc9d4cce6f075b3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "gopkg.in/yaml.v3",
+    "version": "v3.0.1",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v3/@v/v3.0.1.zip",
+    "sha256": "aab8fbc4e6300ea08e6afe1caea18a21c90c79f489f52c53e2f20431f1a9a015",
+    "license": "Apache-2.0 AND MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/STARRY-S/zip",
+    "version": "v0.2.3",
+    "url": "https://proxy.golang.org/github.com/!s!t!a!r!r!y-!s/zip/@v/v0.2.3.zip",
+    "sha256": "7b7af5c34cdc6d4b55be309ef0c7bfa5147029f8484d799c092be3141463a76b",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/andybalholm/brotli",
+    "version": "v1.2.2",
+    "url": "https://proxy.golang.org/github.com/andybalholm/brotli/@v/v1.2.2.zip",
+    "sha256": "9443ca8c077ea0395906f9f25fd19c23a2fa61636ee43595aa811d7326d34390",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/asticode/go-astikit",
+    "version": "v0.59.0",
+    "url": "https://proxy.golang.org/github.com/asticode/go-astikit/@v/v0.59.0.zip",
+    "sha256": "debcab2ad0670741317eea8251c1259bed5411b04ee64c4a04caad9df63a1633",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/asticode/go-astits",
+    "version": "v1.15.0",
+    "url": "https://proxy.golang.org/github.com/asticode/go-astits/@v/v1.15.0.zip",
+    "sha256": "9496248c9a6195ee9a50778821dbe2f5b565a0d8efdc9b4ca678e7b0891e277d",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/bodgit/plumbing",
+    "version": "v1.3.0",
+    "url": "https://proxy.golang.org/github.com/bodgit/plumbing/@v/v1.3.0.zip",
+    "sha256": "15c80dc98fd6b972798a6c24a002f6fb00b28abdc9928185206a5abc5e56a089",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/bodgit/sevenzip",
+    "version": "v1.6.5",
+    "url": "https://proxy.golang.org/github.com/bodgit/sevenzip/@v/v1.6.5.zip",
+    "sha256": "9dbad89992338ff0c408a351e9135221715d309acf4234f52fe69d23da7ace7c",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/bodgit/windows",
+    "version": "v1.0.1",
+    "url": "https://proxy.golang.org/github.com/bodgit/windows/@v/v1.0.1.zip",
+    "sha256": "cbe5f1c687372fd463b19c05b2cfdd3cdcaad86baea38f83ebe580b26f19e956",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/cespare/xxhash/v2",
+    "version": "v2.3.0",
+    "url": "https://proxy.golang.org/github.com/cespare/xxhash/v2/@v/v2.3.0.zip",
+    "sha256": "145a26cdc7c49db566017b807c4989ee7f7ddeb569423e9cb99f995fac3621d3",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/cpuguy83/go-md2man/v2",
+    "version": "v2.0.7",
+    "url": "https://proxy.golang.org/github.com/cpuguy83/go-md2man/v2/@v/v2.0.7.zip",
+    "sha256": "9ad5f2cbc644c0bb648a9b182d6b70f92e7ac4dfab5cf0ef746bbeef944fda59",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/davecgh/go-spew",
+    "version": "v1.1.2-0.20180830191138-d8f796af33cc",
+    "url": "https://proxy.golang.org/github.com/davecgh/go-spew/@v/v1.1.2-0.20180830191138-d8f796af33cc.zip",
+    "sha256": "b4d0923b169b194f0016ec46f3df1ab0c68e27999743e43fe2de59ecb2484128",
+    "license": "ISC"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsnet/compress",
+    "version": "v0.0.2-0.20230904184137-39efe44ab707",
+    "url": "https://proxy.golang.org/github.com/dsnet/compress/@v/v0.0.2-0.20230904184137-39efe44ab707.zip",
+    "sha256": "bc6111029c5b2a663b69e6d622d1082ccaf114b31162ea046681c2e4b689ee43",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsoprea/go-logging",
+    "version": "v0.0.0-20200710184922-b02d349568dd",
+    "url": "https://proxy.golang.org/github.com/dsoprea/go-logging/@v/v0.0.0-20200710184922-b02d349568dd.zip",
+    "sha256": "e6e73dfd34d25a5ebbbf44bb249864aa3c3fa846faae64a1629e8cca528aba93",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsoprea/go-utility/v2",
+    "version": "v2.0.0-20221003172846-a3e1774ef349",
+    "url": "https://proxy.golang.org/github.com/dsoprea/go-utility/v2/@v/v2.0.0-20221003172846-a3e1774ef349.zip",
+    "sha256": "806d46916264803991e6a035b3ec699a96c97b38ab7e461705de678e6a07405a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/ebitengine/purego",
+    "version": "v0.10.2",
+    "url": "https://proxy.golang.org/github.com/ebitengine/purego/@v/v0.10.2.zip",
+    "sha256": "e7b3be15ff55f43244f0962a6cfd0eec4a98896c44dce0b570ec05ce22b1a504",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/fsnotify/fsnotify",
+    "version": "v1.10.1",
+    "url": "https://proxy.golang.org/github.com/fsnotify/fsnotify/@v/v1.10.1.zip",
+    "sha256": "b2c6a334e0d518da2e046066bdd9da34cb26bad6df9f17701802d3de522ab016",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/go-errors/errors",
+    "version": "v1.5.1",
+    "url": "https://proxy.golang.org/github.com/go-errors/errors/@v/v1.5.1.zip",
+    "sha256": "9630a42ecb17920a5f9ce332356f8a28ad4aaff529e2ecb676b4a1d11d3149c0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/go-ole/go-ole",
+    "version": "v1.3.0",
+    "url": "https://proxy.golang.org/github.com/go-ole/go-ole/@v/v1.3.0.zip",
+    "sha256": "bbf5b3bfa227a5daa06eb16ecdecccc0b20e08749bf103afb523fd72764e727a",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/go-viper/mapstructure/v2",
+    "version": "v2.5.0",
+    "url": "https://proxy.golang.org/github.com/go-viper/mapstructure/v2/@v/v2.5.0.zip",
+    "sha256": "326f8e00f648af4ae8e6e18c606325e4206a92d6ed42f486dc2f4da8e1897547",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/golang/geo",
+    "version": "v0.0.0-20260713102120-857a528af641",
+    "url": "https://proxy.golang.org/github.com/golang/geo/@v/v0.0.0-20260713102120-857a528af641.zip",
+    "sha256": "13132ff0fb88d49334e641c8211cc3c575a0450ecaed3fc22d8e983a89ccb275",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/golang/snappy",
+    "version": "v1.0.0",
+    "url": "https://proxy.golang.org/github.com/golang/snappy/@v/v1.0.0.zip",
+    "sha256": "d712fef567e361d17e879f80ea53ebfdf529185a6bc74a2aa1996133ddd0a930",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/hashicorp/golang-lru/v2",
+    "version": "v2.0.7",
+    "url": "https://proxy.golang.org/github.com/hashicorp/golang-lru/v2/@v/v2.0.7.zip",
+    "sha256": "2eb92ff13970bccd460efae14255bfc03bb51474da0137e477a60f95561acc30",
+    "license": "MPL-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/inconshreveable/mousetrap",
+    "version": "v1.1.0",
+    "url": "https://proxy.golang.org/github.com/inconshreveable/mousetrap/@v/v1.1.0.zip",
+    "sha256": "526674de624d7db108cfe7653ef110ccdfd97bc85026254224815567928ed243",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/klauspost/compress",
+    "version": "v1.19.1",
+    "url": "https://proxy.golang.org/github.com/klauspost/compress/@v/v1.19.1.zip",
+    "sha256": "a77e019f60dff8bdf00ad137985c808957cc657381daa4281824843bc6b46910",
+    "license": "Apache-2.0 AND BSD-3-Clause AND MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/klauspost/pgzip",
+    "version": "v1.2.6",
+    "url": "https://proxy.golang.org/github.com/klauspost/pgzip/@v/v1.2.6.zip",
+    "sha256": "8ac508e93b22dca1a731a3a4c921b57c5ed1daea7b3629a2cf85c3b7530dda84",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/mikelolasagasti/xz",
+    "version": "v1.0.1",
+    "url": "https://proxy.golang.org/github.com/mikelolasagasti/xz/@v/v1.0.1.zip",
+    "sha256": "a4672995fd823a9d6793bcb8de131739d629438fe787c99985c69cf8638da8d5",
+    "license": "0BSD"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/minio/minlz",
+    "version": "v1.2.0",
+    "url": "https://proxy.golang.org/github.com/minio/minlz/@v/v1.2.0.zip",
+    "sha256": "63f406470535699c14af9b35486472c6e8fc8e894adbd4c8bde7635f80eea38e",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/nwaples/rardecode/v2",
+    "version": "v2.2.5",
+    "url": "https://proxy.golang.org/github.com/nwaples/rardecode/v2/@v/v2.2.5.zip",
+    "sha256": "f3aade153b27b75d29a1fef232f4937c65fe629eac8a1676deb98ee3899e66f0",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/pelletier/go-toml/v2",
+    "version": "v2.4.3",
+    "url": "https://proxy.golang.org/github.com/pelletier/go-toml/v2/@v/v2.4.3.zip",
+    "sha256": "bc0de16d4942df8503be13bde0447e0b7ce1694f3bb1b840f485ce839f8974cf",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/pierrec/lz4/v4",
+    "version": "v4.1.27",
+    "url": "https://proxy.golang.org/github.com/pierrec/lz4/v4/@v/v4.1.27.zip",
+    "sha256": "702ad206ffeec8d3ac8bc1ce7e2d0b201fbc7683c8ab8758210172c54f03353f",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/pmezard/go-difflib",
+    "version": "v1.0.1-0.20181226105442-5d4384ee4fb2",
+    "url": "https://proxy.golang.org/github.com/pmezard/go-difflib/@v/v1.0.1-0.20181226105442-5d4384ee4fb2.zip",
+    "sha256": "24ff45e356f638a53bd0c89fff961fbeaecfdb0dc5e482ceed0a2230e0e5f3b7",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/power-devops/perfstat",
+    "version": "v0.0.0-20240221224432-82ca36839d55",
+    "url": "https://proxy.golang.org/github.com/power-devops/perfstat/@v/v0.0.0-20240221224432-82ca36839d55.zip",
+    "sha256": "66cb26a26f3282bc0cea7dc89da5f83249705a53e566259f226dc03477036f32",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/russross/blackfriday/v2",
+    "version": "v2.1.0",
+    "url": "https://proxy.golang.org/github.com/russross/blackfriday/v2/@v/v2.1.0.zip",
+    "sha256": "7852750d58a053ce38b01f2c203208817564f552ebf371b2b630081d7004c6ae",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/sagikazarmark/locafero",
+    "version": "v0.12.0",
+    "url": "https://proxy.golang.org/github.com/sagikazarmark/locafero/@v/v0.12.0.zip",
+    "sha256": "e42751ae533e4f7642df550b2fafb70a0e5d16dc1ce0551c800b07b86407fd11",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/sorairolake/lzip-go",
+    "version": "v0.3.8",
+    "url": "https://proxy.golang.org/github.com/sorairolake/lzip-go/@v/v0.3.8.zip",
+    "sha256": "edfafbfe20952eb2140254adb2e5b9e0bb3ce1feb63e90b023f2226338dcca32",
+    "license": "Apache-2.0 OR MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/spf13/cast",
+    "version": "v1.10.0",
+    "url": "https://proxy.golang.org/github.com/spf13/cast/@v/v1.10.0.zip",
+    "sha256": "7c7ba27f9979ada980c2a69f6b2fdf7b4ce1f2b766e245c0a4716f546ad7ddce",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/stangelandcl/ppmd",
+    "version": "v0.1.1",
+    "url": "https://proxy.golang.org/github.com/stangelandcl/ppmd/@v/v0.1.1.zip",
+    "sha256": "e832489fca0e2a2455bc76235c9681509b3666b89f154afcd994814929a9081b",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/subosito/gotenv",
+    "version": "v1.6.0",
+    "url": "https://proxy.golang.org/github.com/subosito/gotenv/@v/v1.6.0.zip",
+    "sha256": "142db3dd2328e744c157e85cf3291d027013b79f92a45984f860fe38bc0f1f8d",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/ulikunitz/xz",
+    "version": "v0.5.16",
+    "url": "https://proxy.golang.org/github.com/ulikunitz/xz/@v/v0.5.16.zip",
+    "sha256": "0a7e01908924983df9118e62c1f49131e1e365f17b4e4e3020805e8fdfe6307a",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/yusufpapurcu/wmi",
+    "version": "v1.2.4",
+    "url": "https://proxy.golang.org/github.com/yusufpapurcu/wmi/@v/v1.2.4.zip",
+    "sha256": "c2a0a12203162ef8fd6f65e191aac359823d370e113122cbd8e80711ddc9c1f9",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.uber.org/atomic",
+    "version": "v1.11.0",
+    "url": "https://proxy.golang.org/go.uber.org/atomic/@v/v1.11.0.zip",
+    "sha256": "8109325abe17488245878b07f3c35b10ba7d1aa3310f792968f5b9deba432e2c",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.yaml.in/yaml/v3",
+    "version": "v3.0.4",
+    "url": "https://proxy.golang.org/go.yaml.in/yaml/v3/@v/v3.0.4.zip",
+    "sha256": "0317dae56eaa9e9954467c8768fd6a89ba2005f1534e2c26fce5163ad8d2ef31",
+    "license": "Apache-2.0 AND MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go4.org",
+    "version": "v0.0.0-20260112195520-a5071408f32f",
+    "url": "https://proxy.golang.org/go4.org/@v/v0.0.0-20260112195520-a5071408f32f.zip",
+    "sha256": "11c8ccd8e5a90213e32b76666fa3d73cd481afc3d31c57669b76a186bd1aabe4",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/net",
+    "version": "v0.57.0",
+    "url": "https://proxy.golang.org/golang.org/x/net/@v/v0.57.0.zip",
+    "sha256": "f8d652c629374b43846ef4f2efd419e8d1c81779eb728306d09f0de1cc1bab80",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/sync",
+    "version": "v0.22.0",
+    "url": "https://proxy.golang.org/golang.org/x/sync/@v/v0.22.0.zip",
+    "sha256": "4bc67d258ce7867cfc1a43765c43d98b4c49b90c46dd0b86f896a5a4909fade0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/sys",
+    "version": "v0.47.0",
+    "url": "https://proxy.golang.org/golang.org/x/sys/@v/v0.47.0.zip",
+    "sha256": "cdac013ddced0262926ec29ffcda645da39670e61c7e5b761e572b6b1809bb1b",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "gopkg.in/check.v1",
+    "version": "v1.0.0-20201130134442-10cb98267c6c",
+    "url": "https://proxy.golang.org/gopkg.in/check.v1/@v/v1.0.0-20201130134442-10cb98267c6c.zip",
+    "sha256": "f555684e5c5dacc2850dddb345fef1b8f93f546b72685589789da6d2b062710e",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "gopkg.in/yaml.v2",
+    "version": "v2.4.0",
+    "url": "https://proxy.golang.org/gopkg.in/yaml.v2/@v/v2.4.0.zip",
+    "sha256": "ede49e27c4cca6cdd2ec719aed8ea4d363710cceb3d411e7a786fbdec0d391fd",
+    "license": "Apache-2.0 AND MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/DataDog/zstd",
+    "version": "v1.4.1",
+    "url": "https://proxy.golang.org/github.com/!data!dog/zstd/@v/v1.4.1.zip",
+    "sha256": "e657052414c261d2da195a9ac63e2dd2321be6e29a5a910d6f918ce3eed4536b",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/Sereal/Sereal",
+    "version": "v0.0.0-20190618215532-0b8ac451a863",
+    "url": "https://proxy.golang.org/github.com/!sereal/!sereal/@v/v0.0.0-20190618215532-0b8ac451a863.zip",
+    "sha256": "eec9c86f460629bc89505fbc03f15e526555b4d09e9cc0d770e5dbf536ea63f8",
+    "license": "BSD-2-Clause (Go/sereal)"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/bsm/ginkgo/v2",
+    "version": "v2.12.0",
+    "url": "https://proxy.golang.org/github.com/bsm/ginkgo/v2/@v/v2.12.0.zip",
+    "sha256": "ee735190eda4b977edd93484bc03c9dca2aeedeb31241c23303b377deec569f2",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/bsm/gomega",
+    "version": "v1.27.10",
+    "url": "https://proxy.golang.org/github.com/bsm/gomega/@v/v1.27.10.zip",
+    "sha256": "330b2306b7cbc174dc56a8eb01946eb9dd854478d292f01d37eb86b2144c14ec",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/frankban/quicktest",
+    "version": "v1.14.6",
+    "url": "https://proxy.golang.org/github.com/frankban/quicktest/@v/v1.14.6.zip",
+    "sha256": "8c7377023523780b2a6508f3c06bd3bbefd3dda064533ad6ff6724986234988d",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/golang/protobuf",
+    "version": "v1.3.2",
+    "url": "https://proxy.golang.org/github.com/golang/protobuf/@v/v1.3.2.zip",
+    "sha256": "a004ba3acb85e012cb9e468e1d445a81cfeeb4b4db7e9802f30aa500a8341851",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/google/go-cmp",
+    "version": "v0.7.0",
+    "url": "https://proxy.golang.org/github.com/google/go-cmp/@v/v0.7.0.zip",
+    "sha256": "64a9ce046f2c320e3783fba0d1f4a15f8a18f0b009b67bf27f7630919db3f539",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/klauspost/cpuid",
+    "version": "v1.2.0",
+    "url": "https://proxy.golang.org/github.com/klauspost/cpuid/@v/v1.2.0.zip",
+    "sha256": "56ce63262455651063647600681afe3bf50c93a0a2274b8115d6886a9a0df4fc",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/klauspost/cpuid/v2",
+    "version": "v2.2.10",
+    "url": "https://proxy.golang.org/github.com/klauspost/cpuid/v2/@v/v2.2.10.zip",
+    "sha256": "db89665fa22cef477dc551b72d49707c516b749c17ed154bf67eb8081ee08dff",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/kr/pretty",
+    "version": "v0.3.1",
+    "url": "https://proxy.golang.org/github.com/kr/pretty/@v/v0.3.1.zip",
+    "sha256": "ecf5a4af24826c3ad758ce06410ca08e2d58e4d95053be3b9dde2e14852c0cdc",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/kr/text",
+    "version": "v0.2.0",
+    "url": "https://proxy.golang.org/github.com/kr/text/@v/v0.2.0.zip",
+    "sha256": "368eb318f91a5b67be905c47032ab5c31a1d49a97848b1011a0d0a2122b30ba4",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/rogpeppe/go-internal",
+    "version": "v1.9.0",
+    "url": "https://proxy.golang.org/github.com/rogpeppe/go-internal/@v/v1.9.0.zip",
+    "sha256": "7d777908b9c91a1685f2d709550e6b7478e14e9c4699dffd7f0a150e36dbc7e9",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/stretchr/objx",
+    "version": "v0.5.2",
+    "url": "https://proxy.golang.org/github.com/stretchr/objx/@v/v0.5.2.zip",
+    "sha256": "3c22c1d1c4c4024eb16a12f0187775640bf35d51b0a06649febc7797119451c0",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/vmihailenco/msgpack",
+    "version": "v4.0.4+incompatible",
+    "url": "https://proxy.golang.org/github.com/vmihailenco/msgpack/@v/v4.0.4+incompatible.zip",
+    "sha256": "918f7dd7883105b9c55728c704a3bc54c80568b2b09583890b51508c03391356",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/xyproto/randomstring",
+    "version": "v1.0.5",
+    "url": "https://proxy.golang.org/github.com/xyproto/randomstring/@v/v1.0.5.zip",
+    "sha256": "58ea0c70496fc698c4597625395b3f35321df09be013ee880a6ce10e94969261",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/zeebo/xxh3",
+    "version": "v1.1.0",
+    "url": "https://proxy.golang.org/github.com/zeebo/xxh3/@v/v1.1.0.zip",
+    "sha256": "0cd36657902317f81f3d31b217ebaca6f98dfb665f1af611d1db0904a689bcd1",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.uber.org/goleak",
+    "version": "v1.3.0",
+    "url": "https://proxy.golang.org/go.uber.org/goleak/@v/v1.3.0.zip",
+    "sha256": "70edef0ce7d830d992f024e527fd3452069b884f94a27787a718bd68dd620702",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/appengine",
+    "version": "v1.6.5",
+    "url": "https://proxy.golang.org/google.golang.org/appengine/@v/v1.6.5.zip",
+    "sha256": "24ddb4adf72189738dc8340b28f9493a385515e680eb0bfbffe08951412b6655",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cel.dev/expr",
+    "version": "v0.24.0",
+    "url": "https://proxy.golang.org/cel.dev/expr/@v/v0.24.0.zip",
+    "sha256": "4456189315133136b72bfb40312d731c8957cce38a2807ac21d09f5158259bb7",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go",
+    "version": "v0.121.6",
+    "url": "https://proxy.golang.org/cloud.google.com/go/@v/v0.121.6.zip",
+    "sha256": "ceebcec0b2c967fa3081f01d155cfb5c38b9e0f650d3173736b6fdb919f3daf3",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go/auth",
+    "version": "v0.18.0",
+    "url": "https://proxy.golang.org/cloud.google.com/go/auth/@v/v0.18.0.zip",
+    "sha256": "ce1a952acf86a930f759f4ab09718e5f5875f16e24e3ce2c2f1f0a4dc9a205a7",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go/auth/oauth2adapt",
+    "version": "v0.2.8",
+    "url": "https://proxy.golang.org/cloud.google.com/go/auth/oauth2adapt/@v/v0.2.8.zip",
+    "sha256": "4cd64264bafc4dd05f645452d6e1485adf92309130bd82b4c595db10cd534963",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go/compute/metadata",
+    "version": "v0.9.0",
+    "url": "https://proxy.golang.org/cloud.google.com/go/compute/metadata/@v/v0.9.0.zip",
+    "sha256": "f97e35d1c96239b8574054a77e312c95d2c82a89c21daf46ffeaea6d5fc59eca",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go/iam",
+    "version": "v1.5.3",
+    "url": "https://proxy.golang.org/cloud.google.com/go/iam/@v/v1.5.3.zip",
+    "sha256": "f153dabeb45cbb3fed0f840da4394f21818451421cbfb2e28740d7efe87123d1",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go/monitoring",
+    "version": "v1.24.3",
+    "url": "https://proxy.golang.org/cloud.google.com/go/monitoring/@v/v1.24.3.zip",
+    "sha256": "e28a4ca46eef2ade6df229ee71065993a56673584e5f69a2ecf7d90e0e72fa8a",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "cloud.google.com/go/storage",
+    "version": "v1.56.0",
+    "url": "https://proxy.golang.org/cloud.google.com/go/storage/@v/v1.56.0.zip",
+    "sha256": "180a4041c86e7733a7e31285315e08c163463ec0848a74eb9f669bb060df125a",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/detectors/gcp",
+    "version": "v1.30.0",
+    "url": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/detectors/gcp/@v/v1.30.0.zip",
+    "sha256": "d74de494fd880eac405aa1cdc136f032c8c3c1732ac6f1e3b73898113e544c85",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/exporter/metric",
+    "version": "v0.53.0",
+    "url": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/exporter/metric/@v/v0.53.0.zip",
+    "sha256": "9369e086fa6b716be788eab847c20a0f0294ca805526acce34076fc16830164e",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/GoogleCloudPlatform/opentelemetry-operations-go/internal/resourcemapping",
+    "version": "v0.53.0",
+    "url": "https://proxy.golang.org/github.com/!google!cloud!platform/opentelemetry-operations-go/internal/resourcemapping/@v/v0.53.0.zip",
+    "sha256": "721f444365acda4d14443e39993b95f56843872be153a5884f943a8a45edb9c9",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/aclements/go-moremath",
+    "version": "v0.0.0-20210112150236-f10218a38794",
+    "url": "https://proxy.golang.org/github.com/aclements/go-moremath/@v/v0.0.0-20210112150236-f10218a38794.zip",
+    "sha256": "d83b2a13bee30e772c4f414ccb02c8fec9a4d614e814e1a2c740a6567974861d",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/cncf/xds/go",
+    "version": "v0.0.0-20251022180443-0feb69152e9f",
+    "url": "https://proxy.golang.org/github.com/cncf/xds/go/@v/v0.0.0-20251022180443-0feb69152e9f.zip",
+    "sha256": "d688e9a17f9558c41939fea8895a51c5b7963173c5f021dc33e2b1be36e51839",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsnet/golib",
+    "version": "v0.0.0-20171103203638-1ea166775780",
+    "url": "https://proxy.golang.org/github.com/dsnet/golib/@v/v0.0.0-20171103203638-1ea166775780.zip",
+    "sha256": "e259ca856b65e3f893c5fc83739f7001f91e082b0e0f77e470149273f9e941d5",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsoprea/go-exif/v2",
+    "version": "v2.0.0-20200321225314-640175a69fe4",
+    "url": "https://proxy.golang.org/github.com/dsoprea/go-exif/v2/@v/v2.0.0-20200321225314-640175a69fe4.zip",
+    "sha256": "755ef0106a5d751cc381feaa9bce37cb2f3c84d6b9fd7635a43f2d53739d8f2f",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/dsoprea/go-utility",
+    "version": "v0.0.0-20200711062821-fab8125e9bdf",
+    "url": "https://proxy.golang.org/github.com/dsoprea/go-utility/@v/v0.0.0-20200711062821-fab8125e9bdf.zip",
+    "sha256": "3271b899a6c4db40846b5709a5600d2265911cd519409ddec76d4e9797e70c96",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/envoyproxy/go-control-plane/envoy",
+    "version": "v1.35.0",
+    "url": "https://proxy.golang.org/github.com/envoyproxy/go-control-plane/envoy/@v/v1.35.0.zip",
+    "sha256": "e9fa9b000b19989956d0c16b93c461f88138316d1c5d384d00b250c30c462519",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/envoyproxy/protoc-gen-validate",
+    "version": "v1.2.1",
+    "url": "https://proxy.golang.org/github.com/envoyproxy/protoc-gen-validate/@v/v1.2.1.zip",
+    "sha256": "ad9d2639aff17db6be291069c5463c46ed8ac37a0c6c1b57fae5465c5effb567",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/felixge/httpsnoop",
+    "version": "v1.0.4",
+    "url": "https://proxy.golang.org/github.com/felixge/httpsnoop/@v/v1.0.4.zip",
+    "sha256": "75aa471311265e9860df0e523400b4650ed0c1a33262786a421f07226792e494",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/go-jose/go-jose/v4",
+    "version": "v4.1.3",
+    "url": "https://proxy.golang.org/github.com/go-jose/go-jose/v4/@v/v4.1.3.zip",
+    "sha256": "ec019b110f6cdc3f55f067f52573be4474d5051b9b7c7fc11eb846b13c56beb4",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/go-logr/logr",
+    "version": "v1.4.3",
+    "url": "https://proxy.golang.org/github.com/go-logr/logr/@v/v1.4.3.zip",
+    "sha256": "523d7a3587fe73f61ef41c8bc627f7d7f38de8104d46278154b307e60770ad70",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/go-logr/stdr",
+    "version": "v1.2.2",
+    "url": "https://proxy.golang.org/github.com/go-logr/stdr/@v/v1.2.2.zip",
+    "sha256": "9dd6893bf700198485ae699640b49bc1efbc6c73b37cb5792a0476e1fd8f7fef",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/google/go-cmdtest",
+    "version": "v0.4.0",
+    "url": "https://proxy.golang.org/github.com/google/go-cmdtest/@v/v0.4.0.zip",
+    "sha256": "e7509b9f75fbad5b2393fecfe97b0ee35b817f62ecff711a1f4ff117c67a90c6",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/google/go-units",
+    "version": "v0.0.0-20250612230646-eddd77f68220",
+    "url": "https://proxy.golang.org/github.com/google/go-units/@v/v0.0.0-20250612230646-eddd77f68220.zip",
+    "sha256": "50d6448a505d84caa00bb92d9f2caa32af5efaea3b6bdd6684741a564bbdeb97",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/google/renameio",
+    "version": "v0.1.0",
+    "url": "https://proxy.golang.org/github.com/google/renameio/@v/v0.1.0.zip",
+    "sha256": "b8510bb34078691a20b8e4902d371afe0eb171b2daf953f67cb3960d1926ccf3",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/google/s2a-go",
+    "version": "v0.1.9",
+    "url": "https://proxy.golang.org/github.com/google/s2a-go/@v/v0.1.9.zip",
+    "sha256": "bf8f4b159d3fc201477822ed2514e4f05f58c764b78ffed73ec0accce5fb7f07",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/google/uuid",
+    "version": "v1.6.0",
+    "url": "https://proxy.golang.org/github.com/google/uuid/@v/v1.6.0.zip",
+    "sha256": "d0f02f377217f42702e259684e06441edbf5140dddcc34ba9bea56038b38a6ed",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/googleapis/enterprise-certificate-proxy",
+    "version": "v0.3.7",
+    "url": "https://proxy.golang.org/github.com/googleapis/enterprise-certificate-proxy/@v/v0.3.7.zip",
+    "sha256": "b19a86dce95102b203b87de561be26137ba54aa12dde2adb39075f0e267d391c",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/googleapis/gax-go/v2",
+    "version": "v2.16.0",
+    "url": "https://proxy.golang.org/github.com/googleapis/gax-go/v2/@v/v2.16.0.zip",
+    "sha256": "10871c123a6572c86013e2dd33f5eeace096fa9e4e915442f3d8f94d89b12c02",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/jessevdk/go-flags",
+    "version": "v1.5.0",
+    "url": "https://proxy.golang.org/github.com/jessevdk/go-flags/@v/v1.5.0.zip",
+    "sha256": "9886379a8c31f9021ce68490e2a21bdbea7e5fe95533229650e1ac1571dcd78a",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/kr/pty",
+    "version": "v1.1.1",
+    "url": "https://proxy.golang.org/github.com/kr/pty/@v/v1.1.1.zip",
+    "sha256": "10474d7a875cbd2b9d74c9bb8fb99264b7863f204c7610607797ff18d580bf00",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/lufia/plan9stats",
+    "version": "v0.0.0-20211012122336-39d0f177ccd0",
+    "url": "https://proxy.golang.org/github.com/lufia/plan9stats/@v/v0.0.0-20211012122336-39d0f177ccd0.zip",
+    "sha256": "94730432c565c238cb839bb4fa55bec3b3a19b592af0f7d1418a26a48f8359c6",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/pkg/profile",
+    "version": "v1.4.0",
+    "url": "https://proxy.golang.org/github.com/pkg/profile/@v/v1.4.0.zip",
+    "sha256": "91a64900d4948cac6d6948c08eb1ad750da619dce26e8a9e231556f819263c30",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/planetscale/vtprotobuf",
+    "version": "v0.6.1-0.20240319094008-0393e58bdf10",
+    "url": "https://proxy.golang.org/github.com/planetscale/vtprotobuf/@v/v0.6.1-0.20240319094008-0393e58bdf10.zip",
+    "sha256": "6fdbac53c6ace58d732be8ec29c1aae928639eb12960cc4c52a9f7a25395ca05",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/rwcarlsen/goexif",
+    "version": "v0.0.0-20190401172101-9e8deecbddbd",
+    "url": "https://proxy.golang.org/github.com/rwcarlsen/goexif/@v/v0.0.0-20190401172101-9e8deecbddbd.zip",
+    "sha256": "98e8ce7bf484716bdf272f31ee01354599f4ec4b4ece7c04156c15b264d8f6ec",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/sourcegraph/conc",
+    "version": "v0.3.1-0.20240121214520-5f936abd7ae8",
+    "url": "https://proxy.golang.org/github.com/sourcegraph/conc/@v/v0.3.1-0.20240121214520-5f936abd7ae8.zip",
+    "sha256": "6db56fe285f78ba994a77d676d790b1db85a47cc8948a42d4c2f6ca6200b9413",
+    "license": "MIT"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/spiffe/go-spiffe/v2",
+    "version": "v2.6.0",
+    "url": "https://proxy.golang.org/github.com/spiffe/go-spiffe/v2/@v/v2.6.0.zip",
+    "sha256": "b90f378c70e2c985f61893ca20bf3e8258bb4f66920af759276d330513d0d7d6",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/tklauser/go-sysconf",
+    "version": "v0.3.16",
+    "url": "https://proxy.golang.org/github.com/tklauser/go-sysconf/@v/v0.3.16.zip",
+    "sha256": "d4c896f77e5934f54d772b5f6a8f8043b8d34df189f6581bc2ba84d239a6b643",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "github.com/tklauser/numcpus",
+    "version": "v0.11.0",
+    "url": "https://proxy.golang.org/github.com/tklauser/numcpus/@v/v0.11.0.zip",
+    "sha256": "7a7527e1f68059a77189ae875c294e5c310925fbb8ba5a6c794edd2b7e687267",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.etcd.io/gofail",
+    "version": "v0.2.0",
+    "url": "https://proxy.golang.org/go.etcd.io/gofail/@v/v0.2.0.zip",
+    "sha256": "136c5e74ee835b126de670d9e462fa83c48d3ca5fa0f4c51fda10ec6995764ec",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/auto/sdk",
+    "version": "v1.2.1",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/auto/sdk/@v/v1.2.1.zip",
+    "sha256": "a08a16fc0a7041cdb875f47a260a56000632212c85f65a302a043c76380c8335",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/contrib/detectors/gcp",
+    "version": "v1.38.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/contrib/detectors/gcp/@v/v1.38.0.zip",
+    "sha256": "3bc606bb6ce32b4b349ae0259da212552a087b81f6f96847448181764d82eb69",
+    "license": "Apache-2.0 AND BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc",
+    "version": "v0.61.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc/@v/v0.61.0.zip",
+    "sha256": "9812bf570350cd1377bf458b71ea5d9fffe44733fc2dccbcfd1f5c564a6b27b7",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp",
+    "version": "v0.61.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/contrib/instrumentation/net/http/otelhttp/@v/v0.61.0.zip",
+    "sha256": "0009120ed94c4279573eea0f01841f7c9ff51cafd1c9559fc09820c9f870f399",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/otel",
+    "version": "v1.38.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/@v/v1.38.0.zip",
+    "sha256": "1f9f344b9f15382834c7f2ea15f13ca1d0516c98116c59e7bb29fed0b4748d8a",
+    "license": "Apache-2.0 AND BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/otel/metric",
+    "version": "v1.38.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/metric/@v/v1.38.0.zip",
+    "sha256": "39dc88030971236b0cbba0d94a834c448d9301ceec749f717994a2a7f9ab838d",
+    "license": "Apache-2.0 AND BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/otel/sdk",
+    "version": "v1.38.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/@v/v1.38.0.zip",
+    "sha256": "a3e822297026d4171ed2260a6f4ed9e125f1ea59396162b1f80620a058b02b26",
+    "license": "Apache-2.0 AND BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/otel/sdk/metric",
+    "version": "v1.38.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/sdk/metric/@v/v1.38.0.zip",
+    "sha256": "1b9026686549a952ff49acd68b2781ca822f657050a3b6a23784d740fe0852d7",
+    "license": "Apache-2.0 AND BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "go.opentelemetry.io/otel/trace",
+    "version": "v1.38.0",
+    "url": "https://proxy.golang.org/go.opentelemetry.io/otel/trace/@v/v1.38.0.zip",
+    "sha256": "f040f84581707a0123aec182596cd34700860e7866f556e7900ac4c17233150e",
+    "license": "Apache-2.0 AND BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/mod",
+    "version": "v0.37.0",
+    "url": "https://proxy.golang.org/golang.org/x/mod/@v/v0.37.0.zip",
+    "sha256": "91e8e4e9b74a8706dae808b66538d4ab22befd00c11f34134eb97ff572d52e85",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/oauth2",
+    "version": "v0.34.0",
+    "url": "https://proxy.golang.org/golang.org/x/oauth2/@v/v0.34.0.zip",
+    "sha256": "a854cbb047b8fdb0849b8c266e798189e63f42515035d239027a0849e88b11b8",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/perf",
+    "version": "v0.0.0-20250813145418-2f7363a06fe1",
+    "url": "https://proxy.golang.org/golang.org/x/perf/@v/v0.0.0-20250813145418-2f7363a06fe1.zip",
+    "sha256": "2e43f266f27857099f82d0218bd5fba7bc37c6899af76583b8425c82bd8d7393",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/term",
+    "version": "v0.45.0",
+    "url": "https://proxy.golang.org/golang.org/x/term/@v/v0.45.0.zip",
+    "sha256": "b3a3af689728b43012ae1b21482571a35c033c545e98e021606bd4fcf1f79108",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/time",
+    "version": "v0.14.0",
+    "url": "https://proxy.golang.org/golang.org/x/time/@v/v0.14.0.zip",
+    "sha256": "0e2d2e47d107859130c7088346966d99a14ec0f7a42290c4acc0e2cc568e7a81",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/tools",
+    "version": "v0.47.0",
+    "url": "https://proxy.golang.org/golang.org/x/tools/@v/v0.47.0.zip",
+    "sha256": "143d132b519da1454db967febb65241796805d7c9d4752034341c1376fd3d7f1",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "golang.org/x/xerrors",
+    "version": "v0.0.0-20191204190536-9bdfabe68543",
+    "url": "https://proxy.golang.org/golang.org/x/xerrors/@v/v0.0.0-20191204190536-9bdfabe68543.zip",
+    "sha256": "a93010abd3c4f483710c37fb87511a776942f709b4c1820a28d099d448680390",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/api",
+    "version": "v0.259.0",
+    "url": "https://proxy.golang.org/google.golang.org/api/@v/v0.259.0.zip",
+    "sha256": "b102f5cf8a6d878f866f524a0474a7b975817b6b3f4bcda047ff05ecd0ab52f0",
+    "license": "BSD-3-Clause"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/genproto",
+    "version": "v0.0.0-20251202230838-ff82c1b0f217",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/@v/v0.0.0-20251202230838-ff82c1b0f217.zip",
+    "sha256": "745453fac8a1631ac199985717788a9ac8014f949fb6069316380a5f3413f58b",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/genproto/googleapis/api",
+    "version": "v0.0.0-20251202230838-ff82c1b0f217",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/api/@v/v0.0.0-20251202230838-ff82c1b0f217.zip",
+    "sha256": "b4372ac21c7316d4885e04d9fe5110277edb58a3b8ab6345ccfef23e1e972544",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/genproto/googleapis/rpc",
+    "version": "v0.0.0-20251222181119-0a764e51fe1b",
+    "url": "https://proxy.golang.org/google.golang.org/genproto/googleapis/rpc/@v/v0.0.0-20251222181119-0a764e51fe1b.zip",
+    "sha256": "ec99aa6a116abdf3f38e85398e85ad919777b901f2e40955db3aebdabe9a2f54",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/grpc",
+    "version": "v1.78.0",
+    "url": "https://proxy.golang.org/google.golang.org/grpc/@v/v1.78.0.zip",
+    "sha256": "2aea1bc859f3b80c1f07454a6b59b34974b8bcc9f26ab0cbbea91f527e28dbc5",
+    "license": "Apache-2.0"
+  },
+  {
+    "ecosystem": "go",
+    "name": "google.golang.org/protobuf",
+    "version": "v1.36.11",
+    "url": "https://proxy.golang.org/google.golang.org/protobuf/@v/v1.36.11.zip",
+    "sha256": "14983d36c56a814ed91b6d652f2b8f895baba1b84eb43b28a0b132c8637cd274",
+    "license": "BSD-3-Clause"
+  }
+]

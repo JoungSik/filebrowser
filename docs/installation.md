@@ -1,93 +1,49 @@
-# Installation
+<!-- 수정: 공개 포크의 배포 주소와 기본 이미지 설치 절차로 변경했습니다. -->
+# 설치
 
-File Browser is a single binary and can be used as standalone executable. However, it is also available as a [Docker](https://www.docker.com) image. The installation and first time setup is quite straightforward independently of which system you use.
+이 문서는 JoungSik/filebrowser 공개 포크를 설치하는 방법입니다.
+원본 프로젝트의 설치 스크립트나 Homebrew 탭은 다른 배포판을 설치하므로 사용하지 않습니다.
 
-## Binary
+## 실행 파일
 
-The quickest and easiest way to install File Browser is to use a package manager, or our download script, which automatically fetches the latest version of File Browser for your platform. Alternatively, you can manually download the binary from the [releases page](https://github.com/filebrowser/filebrowser/releases).
-
-### Brew
-
-```sh
-brew tap filebrowser/tap
-brew install filebrowser
-filebrowser -r /path/to/your/files
-```
-
-### Unix
+[이 포크의 Releases](https://github.com/JoungSik/filebrowser/releases)에서 운영체제와 CPU에 맞는 압축 파일을 받습니다.
+`checksums.txt`와 SHA-256을 대조한 뒤 압축을 풉니다.
+라이선스 자료도 압축 파일에 함께 들어 있습니다.
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/filebrowser/get/master/get.sh | bash
-filebrowser -r /path/to/your/files
+filebrowser -r /path/to/files
 ```
 
-### Windows
+## Docker Compose
+
+저장소의 `compose.yaml`을 사용합니다.
+`<배포한 버전>`과 `/path/to/files`는 실제 값으로 바꿉니다.
+관리할 폴더는 미리 존재해야 하며 UID/GID 1000:1000에 읽기·쓰기 권한이 있어야 합니다.
 
 ```sh
-iwr -useb https://raw.githubusercontent.com/filebrowser/get/master/get.ps1 | iex
-filebrowser -r /path/to/your/files
+export FILEBROWSER_VERSION=<배포한 버전>
+export FILEBROWSER_ROOT=/path/to/files
+docker compose up -d
 ```
 
-File Browser is now up and running. Read the ["First Boot"](#first-boot) section for more information.
+기본 접속 주소는 `http://127.0.0.1:8080`입니다.
+파일은 지정한 호스트 폴더에 저장합니다.
+설정과 데이터베이스는 각각 별도 Docker 볼륨에 보존합니다.
+리버스 프록시를 통한 운영은 [운영 문서](deployment.md)를 참고합니다.
 
-## Docker
+## 기존 시스템에 연결
 
-File Browser is available as two different Docker images, which can be found on [Docker Hub](https://hub.docker.com/r/filebrowser/filebrowser): a [bare Alpine image](#bare-alpine-image) and an [S6 Overlay image](#s6-overlay-image).
+- 이미지: `ghcr.io/joungsik/filebrowser:<배포한 버전>`
+- 컨테이너 포트: `80`
+- 관리할 파일: `/srv`
+- 설정 디렉터리: `/config`
+- 데이터베이스 디렉터리: `/database`
+- 기본 사용자: `1000:1000`
 
-### Bare Alpine Image
+기존 설정과 데이터베이스를 보존하면 기존 계정도 유지합니다.
+새 데이터베이스로 처음 시작하면 `admin` 계정과 임의 비밀번호를 생성합니다.
+처음 표시되는 비밀번호는 컨테이너 로그에서 확인하고 로그인 후 변경합니다.
+이 포크는 s6 이미지와 PUID·PGID 방식의 사용자 변경을 제공하지 않습니다.
+필요하면 Docker의 `user` 설정을 지정하고 마운트한 폴더의 권한을 맞춥니다.
 
-```sh
-docker run \
-    -v filebrowser_data:/srv \
-    -v filebrowser_database:/database \
-    -v filebrowser_config:/config \
-    -p 8080:80 \
-    filebrowser/filebrowser
-```
-
-Where `filebrowser_data`, `filebrowser_database` and `filebrowser_config` are Docker [volumes](https://docs.docker.com/engine/storage/volumes/), where the data, database and configuration will be stored, respectively. The default configuration and database will be automatically initialized.
-
-The default user that runs File Browser inside the container has UID 1000 and GID 1000. If, for one reason or another, you want to run the Docker container with a different user, please consult Docker's [user documentation](https://docs.docker.com/engine/containers/run/#user).
-
-> [!NOTE]
->
-> When using [bind mounts](https://docs.docker.com/engine/storage/bind-mounts/), that is, when you mount a path on the host in the container, you must manually ensure that they have the correct **permissions**. Docker does not do this automatically for you. The host directories must be readable and writable by the user running inside the container. You can use the [`chown`](https://linux.die.net/man/1/chown) command to change the owner of those paths.
-
-File Browser is now up and running. Read the ["First Boot"](#first-boot) section for more information.
-
-### S6 Overlay Image
-
-The `s6` image is based on LinuxServer and leverages the [s6-overlay](https://github.com/just-containers/s6-overlay) system for a standard, highly customizable image. It should be used as follows:
-
-```shell
-docker run \
-    -v /path/to/srv:/srv \
-    -v /path/to/database:/database \
-    -v /path/to/config:/config \
-    -e PUID=$(id -u) \
-    -e PGID=$(id -g) \
-    -p 8080:80 \
-    filebrowser/filebrowser:s6
-```
-
-Where:
-
-- `/path/to/srv` contains the files root directory for File Browser
-- `/path/to/config` contains a `settings.json` file
-- `/path/to/database` contains a `filebrowser.db` file
-
-Both `settings.json` and `filebrowser.db` will automatically be initialized if they don't exist.
-
-File Browser is now up and running. Read the ["First Boot"](#first-boot) section for more information.
-
-## First Boot
-
-Your instance is now up and running. File Browser will automatically bootstrap a database, in which the configuration and the users are stored. You can find the address in which your instance is running, as well as the randomly generated password for the user `admin`, in the console logs.
-
-> [!WARNING]
->
-> The automatically generated password for the user `admin` is only displayed once. If you fail to remember it, you will need to manually delete the database and start File Browser again.
-
-Although this is the fastest way to bootstrap an instance, we recommend you to take a look at other possible options, by checking [`config init`](cli/filebrowser-config-init.md) and [`config set`](cli/filebrowser-config-set.md), to make the installation as safe and customized as it can be.
-
-If your goal is to have a public-facing deployment, we recommend taking a look at the [deployment](deployment.md) page for more information on how you can secure your installation.
+소스·라이선스 자료와 배포 검증 절차는 [배포 문서](distribution.md)에 있습니다.

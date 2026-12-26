@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="../branding/banner.png" width="550"/>
+  <!-- 수정: 내장 폰트가 없는 기존 아이콘을 사용합니다. -->
+  <img src="../branding/icon.png" width="120"/>
 </p>
 
 > [!WARNING]

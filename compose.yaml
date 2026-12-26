@@ -1,32 +1,20 @@
+# 수정: 포크의 기본 이미지와 영속 저장 경로를 사용하는 설치 예시입니다.
 services:
   filebrowser:
-    container_name: filebrowser
-    image: filebrowser/filebrowser:latest
-    networks:
-      - filebrowser
+    image: ghcr.io/joungsik/filebrowser:${FILEBROWSER_VERSION:?배포한 버전 태그를 지정해야 합니다}
+    user: "1000:1000"
+    restart: unless-stopped
     ports:
-      - 8000:80
+      - "127.0.0.1:8080:80"
     volumes:
-      - filebrowser:/flux/vault
-    environment:
-      - FB_REDIS_CACHE_URL=redis://default:filebrowser@redis:6379 # Use rediss:// for ssl
-
-  redis:
-    container_name: redis
-    image: redis:latest
-    networks:
-      - filebrowser
-    command:
-      - sh
-      - -c
-      - |
-        cat > /tmp/users.acl <<EOF
-        user default on >filebrowser ~* +@all
-        EOF
-        redis-server --aclfile /tmp/users.acl
-
-networks:
-  filebrowser:
+      - filebrowser-config:/config
+      - filebrowser-database:/database
+      - type: bind
+        source: ${FILEBROWSER_ROOT:?관리할 폴더의 절대 경로를 지정해야 합니다}
+        target: /srv
+        bind:
+          create_host_path: false
 
 volumes:
-  filebrowser:
+  filebrowser-config:
+  filebrowser-database:

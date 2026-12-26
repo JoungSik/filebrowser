@@ -1,9 +1,15 @@
+<!-- 수정: 공개 포크의 출처와 배포 준비 문서를 안내합니다. -->
+이 저장소는 [File Browser v2.63.23](https://github.com/filebrowser/filebrowser/tree/v2.63.23)의 공개 포크입니다.
+설치는 [포크 설치 문서](docs/installation.md)를 따릅니다.
+이미지 주소는 `ghcr.io/joungsik/filebrowser`이며, [배포 절차와 고지·소스 안내](docs/distribution.md)를 제공합니다.
+아래 원본 프로젝트의 설명과 출처는 보존합니다.
+
 > [!WARNING]
 > 
 > **File Browser is archived on 2026-09-01**. The last planned release has already shipped. There will be no further releases, bug fixes, or security fixes.   
 
 <p align="center">
-  <img src="./branding/banner.png" width="550"/>
+  <img src="./branding/icon.png" width="120"/>
 </p>
 
 File Browser provides a file managing interface within a specified directory and it can be used to upload, delete, preview and edit your files. It is a **create-your-own-cloud**-kind of software where you can just install it on your server, direct it to a path and access your files through a nice web interface.
