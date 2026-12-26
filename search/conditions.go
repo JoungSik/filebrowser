@@ -1,3 +1,4 @@
+// 수정: 대소문자 처리를 검색 비교로 통합하고 빈 검색어를 제외합니다.
 package search
 
 import (
@@ -75,11 +76,6 @@ func parseSearch(value string) *searchOptions {
 		value = typeRegexp.ReplaceAllString(value, "")
 	}
 
-	// If it's case insensitive, put everything in lowercase.
-	if !opts.CaseSensitive {
-		value = strings.ToLower(value)
-	}
-
 	// Remove the spaces from the search value.
 	value = strings.TrimSpace(value)
 
@@ -97,6 +93,6 @@ func parseSearch(value string) *searchOptions {
 		return opts
 	}
 
-	opts.Terms = strings.Split(value, " ")
+	opts.Terms = strings.Fields(value)
 	return opts
 }

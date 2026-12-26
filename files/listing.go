@@ -1,10 +1,12 @@
+// 수정: 이름을 Unicode와 숫자 순서로 비교하고 동률 순서를 고정합니다.
 package files
 
 import (
 	"sort"
 	"strings"
 
-	"github.com/maruel/natural"
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
 )
 
 // Listing is a collection of files.
@@ -17,11 +19,12 @@ type Listing struct {
 
 // ApplySort applies the sort order using .Order and .Sort
 func (l Listing) ApplySort() {
+	nameOrder := byName{Listing: l, collator: collate.New(language.Und, collate.IgnoreCase, collate.Numeric)}
 	// Check '.Order' to know how to sort
 	if !l.Sorting.Asc {
 		switch l.Sorting.By {
 		case "name":
-			sort.Sort(sort.Reverse(byName(l)))
+			sort.Sort(sort.Reverse(nameOrder))
 		case "size":
 			sort.Sort(sort.Reverse(bySize(l)))
 		case "modified":
@@ -33,20 +36,23 @@ func (l Listing) ApplySort() {
 	} else { // If we had more Orderings we could add them here
 		switch l.Sorting.By {
 		case "name":
-			sort.Sort(byName(l))
+			sort.Sort(nameOrder)
 		case "size":
 			sort.Sort(bySize(l))
 		case "modified":
 			sort.Sort(byModified(l))
 		default:
-			sort.Sort(byName(l))
+			sort.Sort(nameOrder)
 			return
 		}
 	}
 }
 
 // Implement sorting for Listing
-type byName Listing
+type byName struct {
+	Listing
+	collator *collate.Collator
+}
 type bySize Listing
 type byModified Listing
 
@@ -69,7 +75,11 @@ func (l byName) Less(i, j int) bool {
 		return !l.Sorting.Asc
 	}
 
-	return natural.Less(strings.ToLower(l.Items[j].Name), strings.ToLower(l.Items[i].Name))
+	comparison := l.collator.CompareString(l.Items[i].Name, l.Items[j].Name)
+	if comparison == 0 {
+		comparison = strings.Compare(l.Items[i].Name, l.Items[j].Name)
+	}
+	return comparison < 0
 }
 
 // By Size

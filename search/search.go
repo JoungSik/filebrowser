@@ -1,3 +1,4 @@
+// 수정: 검색 문자열을 정규화하고 Unicode 대소문자 차이를 처리합니다.
 package search
 
 import (
@@ -8,6 +9,8 @@ import (
 	"strings"
 
 	"github.com/spf13/afero"
+	"golang.org/x/text/cases"
+	"golang.org/x/text/unicode/norm"
 
 	"github.com/filebrowser/filebrowser/v2/rules"
 )
@@ -22,6 +25,9 @@ type searchOptions struct {
 func Search(ctx context.Context,
 	fs afero.Fs, scope, query string, checker rules.Checker, found func(path string, f os.FileInfo) error) error {
 	search := parseSearch(query)
+	for i, term := range search.Terms {
+		search.Terms[i] = normalizeTerm(term, search.CaseSensitive)
+	}
 
 	scope = filepath.ToSlash(filepath.Clean(scope))
 	scope = path.Join("/", scope)
@@ -59,12 +65,8 @@ func Search(ctx context.Context,
 		}
 
 		if len(search.Terms) > 0 {
+			fileName := normalizeTerm(path.Base(fPath), search.CaseSensitive)
 			for _, term := range search.Terms {
-				_, fileName := path.Split(fPath)
-				if !search.CaseSensitive {
-					fileName = strings.ToLower(fileName)
-					term = strings.ToLower(term)
-				}
 				if strings.Contains(fileName, term) {
 					return found(relativePath, f)
 				}
@@ -74,4 +76,12 @@ func Search(ctx context.Context,
 
 		return found(relativePath, f)
 	})
+}
+
+func normalizeTerm(value string, isCaseSensitive bool) string {
+	value = norm.NFC.String(value)
+	if !isCaseSensitive {
+		value = norm.NFC.String(cases.Fold().String(value))
+	}
+	return value
 }
