@@ -4,18 +4,19 @@ import Login from "@/views/Login.vue";
 import Layout from "@/views/Layout.vue";
 import Files from "@/views/Files.vue";
 import Share from "@/views/Share.vue";
-import Users from "@/views/settings/Users.vue";
-import User from "@/views/settings/User.vue";
-import Settings from "@/views/Settings.vue";
-import GlobalSettings from "@/views/settings/Global.vue";
-import ProfileSettings from "@/views/settings/Profile.vue";
-import Shares from "@/views/settings/Shares.vue";
 import Errors from "@/views/Errors.vue";
 import { useAuthStore } from "@/stores/auth";
 import { baseURL, name } from "@/utils/constants";
 import i18n from "@/i18n";
 import { recaptcha, loginPage } from "@/utils/constants";
 import { login, validateLogin } from "@/utils/auth";
+
+const Users = () => import("@/views/settings/Users.vue");
+const User = () => import("@/views/settings/User.vue");
+const Settings = () => import("@/views/Settings.vue");
+const GlobalSettings = () => import("@/views/settings/Global.vue");
+const ProfileSettings = () => import("@/views/settings/Profile.vue");
+const Shares = () => import("@/views/settings/Shares.vue");
 
 const titles = {
   Login: "sidebar.login",

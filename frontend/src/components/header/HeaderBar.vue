@@ -4,6 +4,8 @@
     <Action
       v-if="showMenu"
       class="menu-button"
+      aria-controls="sidebar"
+      :aria-expanded="layoutStore.currentPromptName === 'sidebar'"
       icon="menu"
       :label="t('buttons.toggleSidebar')"
       @action="layoutStore.showHover('sidebar')"

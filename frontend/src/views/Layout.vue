@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div :class="{ 'file-workspace': fileStore.isListing }">
     <div v-if="uploadStore.totalBytes" class="progress">
       <div
         v-bind:style="{

@@ -8,6 +8,8 @@
     @dragover="dragOver"
     @drop="drop"
     @click="itemClick"
+    @keydown.enter.self.prevent="open"
+    @keydown.space.self.prevent="toggleSelection"
     @mousedown="handleMouseDown"
     @mouseup="handleMouseUp"
     @mouseleave="handleMouseLeave"
@@ -16,12 +18,24 @@
     @touchcancel="handleTouchCancel"
     @touchmove="handleTouchMove"
     :data-dir="isDir"
+    :data-url="url"
     :data-type="type"
     :aria-label="name"
     :aria-selected="isSelected"
     :data-ext="getExtension(name).toLowerCase()"
     @contextmenu="contextMenu"
   >
+    <input
+      v-if="!readOnly"
+      class="item-checkbox"
+      type="checkbox"
+      :checked="isSelected"
+      :aria-label="`${$t('buttons.select')}: ${name}`"
+      @click.stop
+      @mousedown.stop
+      @touchstart.stop
+      @change="toggleSelection"
+    />
     <div>
       <img
         v-if="!readOnly && type === 'image' && isThumbsEnabled"
@@ -30,12 +44,22 @@
       />
       <i v-else class="material-icons"></i>
     </div>
+    <button
+      v-if="!readOnly"
+      class="action item-info"
+      :aria-label="`${$t('buttons.info')}: ${name}`"
+      @click.stop="showInfo"
+      @mousedown.stop
+      @touchstart.stop
+    >
+      <i class="material-icons" aria-hidden="true">more_horiz</i>
+    </button>
 
     <div>
       <p class="name">{{ name }}</p>
 
       <p v-if="isDir" class="size" data-order="-1">&mdash;</p>
-      <p v-else class="size" :data-order="humanSize()">{{ humanSize() }}</p>
+      <p v-else class="size" :data-order="size">{{ humanSize }}</p>
 
       <p class="modified">
         <time :datetime="modified">{{ humanTime() }}</time>
@@ -54,7 +78,7 @@ import { filesize } from "@/utils";
 import dayjs from "dayjs";
 import { files as api } from "@/api";
 import * as upload from "@/utils/upload";
-import { computed, inject, ref } from "vue";
+import { computed, inject, ref, onBeforeUnmount } from "vue";
 import { useRouter } from "vue-router";
 
 const touches = ref<number>(0);
@@ -87,9 +111,7 @@ const layoutStore = useLayoutStore();
 const singleClick = computed(
   () => !props.readOnly && authStore.user?.singleClick
 );
-const isSelected = computed(
-  () => fileStore.selected.indexOf(props.index) !== -1
-);
+const isSelected = computed(() => fileStore.selectedIndexes.has(props.index));
 const isDraggable = computed(
   () => !props.readOnly && authStore.user?.perm.rename
 );
@@ -97,13 +119,7 @@ const isDraggable = computed(
 const canDrop = computed(() => {
   if (!props.isDir || props.readOnly) return false;
 
-  for (const i of fileStore.selected) {
-    if (fileStore.req?.items[i].url === props.url) {
-      return false;
-    }
-  }
-
-  return true;
+  return !isSelected.value;
 });
 
 const thumbnailUrl = computed(() => {
@@ -119,9 +135,9 @@ const isThumbsEnabled = computed(() => {
   return enableThumbs;
 });
 
-const humanSize = () => {
+const humanSize = computed(() => {
   return props.type == "invalid_link" ? "invalid link" : filesize(props.size);
-};
+});
 
 const humanTime = () => {
   if (!props.readOnly && authStore.user?.dateFormat) {
@@ -164,13 +180,6 @@ const drop = async (event: Event) => {
 
   if (fileStore.selectedCount === 0) return;
 
-  let el = event.target as HTMLElement | null;
-  for (let i = 0; i < 5; i++) {
-    if (el !== null && !el.classList.contains("item")) {
-      el = el.parentElement;
-    }
-  }
-
   const items: any[] = [];
 
   for (const i of fileStore.selected) {
@@ -188,11 +197,7 @@ const drop = async (event: Event) => {
     }
   }
 
-  // Get url from ListingItem instance
-  if (el === null) {
-    return;
-  }
-  const path = el.__vue__.url;
+  const path = props.url;
 
   const action = (overwrite?: boolean, rename?: boolean) => {
     const action =
@@ -259,11 +264,7 @@ const itemClick = (event: Event | KeyboardEvent) => {
 
 const contextMenu = (event: MouseEvent) => {
   event.preventDefault();
-  if (
-    fileStore.selected.length === 0 ||
-    event.ctrlKey ||
-    fileStore.selected.indexOf(props.index) === -1
-  ) {
+  if (fileStore.selected.length === 0 || event.ctrlKey || !isSelected.value) {
     click(event);
   }
 };
@@ -281,7 +282,7 @@ const click = (event: Event | KeyboardEvent) => {
     open();
   }
 
-  if (fileStore.selected.indexOf(props.index) !== -1) {
+  if (isSelected.value) {
     if (
       (event as KeyboardEvent).ctrlKey ||
       (event as KeyboardEvent).metaKey ||
@@ -306,11 +307,9 @@ const click = (event: Event | KeyboardEvent) => {
       la = fileStore.selected[0] - 1;
     }
 
-    for (; fi <= la; fi++) {
-      if (fileStore.selected.indexOf(fi) == -1) {
-        fileStore.selected.push(fi);
-      }
-    }
+    const selectedIndexes = new Set(fileStore.selected);
+    for (; fi <= la; fi++) selectedIndexes.add(fi);
+    fileStore.selected = [...selectedIndexes];
 
     return;
   }
@@ -327,6 +326,16 @@ const click = (event: Event | KeyboardEvent) => {
 
 const open = () => {
   router.push({ path: props.url });
+};
+
+const toggleSelection = () => {
+  if (isSelected.value) fileStore.removeSelected(props.index);
+  else fileStore.selected.push(props.index);
+};
+
+const showInfo = () => {
+  fileStore.selected = [props.index];
+  layoutStore.showHover("info");
 };
 
 const getExtension = (fileName: string): string => {
@@ -352,6 +361,8 @@ const cancelLongPress = () => {
   }
   startPosition.value = null;
 };
+
+onBeforeUnmount(cancelLongPress);
 
 const handleLongPress = () => {
   if (singleClick.value) {
