@@ -1,3 +1,4 @@
+# 수정: 자동 커밋·태그 생성 대신 로컬 배포 검증을 수행합니다.
 version: '3'
 
 tasks:
@@ -16,7 +17,7 @@ tasks:
       GIT_COMMIT:
         sh: git log -n 1 --format=%h
       VERSION:
-        sh: git describe --tags --abbrev=0 --match=v* | cut -c 2-
+        sh: python3 scripts/release_version.py
 
   build:
     desc: Build both frontend and backend
@@ -24,28 +25,17 @@ tasks:
       - task: build:frontend
       - task: build:backend
 
-  release:make:
-    internal: true
-    prompt: Do you wish to proceed?
-    cmds:
-      - pnpm dlx commit-and-tag-version -s
-
-  release:dry-run:
-    internal: true
-    cmds:
-      - pnpm dlx commit-and-tag-version --dry-run --skip
-
   release:
-    desc: Create a new release
+    desc: 실행 파일과 이미지를 로컬에서 빌드하고 검증합니다
+    env:
+      GOTOOLCHAIN: go1.26.5
     cmds:
-      - task: docs:cli:generate
-      - git add docs/cli
-      - |
-        if [[ `git status docs/cli --porcelain` ]]; then
-          git commit -m 'chore(docs): update CLI documentation'
-        fi
-      - task: release:dry-run
-      - task: release:make
+      - task: build:frontend
+      - python3 scripts/verify-distribution.py --release
+      - goreleaser check
+      - python3 scripts/release_version.py --package
+      - python3 scripts/verify-distribution.py --release --archives dist
+      - python3 scripts/build-images.py
 
   docs:cli:generate:
     cmds:

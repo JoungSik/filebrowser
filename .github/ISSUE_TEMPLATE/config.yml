@@ -1,5 +1,6 @@
-blank_issues_enabled: false
+# 수정: 공개 포크의 문의 주소로 변경했습니다.
+blank_issues_enabled: true
 contact_links:
-  - name: GitHub Discussions
-    url: https://github.com/filebrowser/filebrowser/discussions
-    about: Please ask questions and discuss features here.
+  - name: 포크 문의
+    url: https://github.com/JoungSik/filebrowser/issues
+    about: 이 포크의 오류와 기능 제안을 등록합니다.

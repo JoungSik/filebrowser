@@ -1,46 +1,25 @@
-## Multistage build: First stage fetches dependencies
-FROM alpine:3.23 AS fetcher
+# 수정: 실행 구성요소를 소스에서 빌드하고 대응 소스·설정을 동봉합니다.
+FROM alpine:3.23@sha256:469c9ea410b9215eaee7976ba6c0639039b444be8e5d638f7abbada189971eb2 AS runtime-builder
+RUN apk add --no-cache gcc make musl-dev linux-headers cmake perl
+COPY docker/licenses /distribution
+COPY docker/build-runtime.sh /build-runtime.sh
+COPY docker/alpine /runtime-scripts
+COPY Dockerfile /Dockerfile
+RUN cd /distribution && sha256sum -c SHA256SUMS
+RUN sh /build-runtime.sh
 
-# install and copy ca-certificates, mailcap, and tini-static; download JSON.sh
-RUN apk update && \
-    apk --no-cache add ca-certificates mailcap tini-static && \
-    wget -O /JSON.sh https://raw.githubusercontent.com/dominictarr/JSON.sh/0d5e5c77365f63809bf6e77ef44a1f34b0e05840/JSON.sh
+FROM scratch
+COPY --from=runtime-builder /runtime/ /
+COPY --chmod=755 filebrowser /bin/filebrowser
+COPY docker/common/defaults /defaults
+COPY --chmod=755 docker/alpine/ /
+COPY frontend/public/licenses/ /licenses/
 
-## Second stage: Use lightweight BusyBox image for final runtime environment
-FROM busybox:1.37.0-musl
-
-# Define non-root user UID and GID
-ENV UID=1000
-ENV GID=1000
-
-# Create user group and user
-RUN addgroup -g $GID user && \
-    adduser -D -u $UID -G user user
-
-# Copy binary, scripts, and configurations into image with proper ownership
-COPY --chown=user:user filebrowser /bin/filebrowser
-COPY --chown=user:user docker/common/ /
-COPY --chown=user:user docker/alpine/ /
-COPY --chown=user:user --from=fetcher /sbin/tini-static /bin/tini
-COPY --from=fetcher /JSON.sh /JSON.sh
-COPY --from=fetcher /etc/ca-certificates.conf /etc/ca-certificates.conf
-COPY --from=fetcher /etc/ca-certificates /etc/ca-certificates
-COPY --from=fetcher /etc/mime.types /etc/mime.types
-COPY --from=fetcher /etc/ssl /etc/ssl
-
-# Create data directories, set ownership, and ensure healthcheck script is executable
-RUN mkdir -p /config /database /srv && \
-    chown -R user:user /config /database /srv \
-    && chmod +x /healthcheck.sh
-
-# Define healthcheck script
-HEALTHCHECK --start-period=2s --interval=5s --timeout=3s CMD /healthcheck.sh
-
-# Set the user, volumes and exposed ports
-USER user
-
+LABEL org.opencontainers.image.source="https://github.com/JoungSik/filebrowser"
+LABEL org.opencontainers.image.description="File Browser 공개 포크"
+ENV UID=1000 GID=1000
+USER 1000:1000
 VOLUME /srv /config /database
-
 EXPOSE 80
-
-ENTRYPOINT [ "tini", "--", "/init.sh" ]
+HEALTHCHECK --start-period=10s --interval=10s --timeout=3s CMD /healthcheck.sh
+ENTRYPOINT ["/bin/tini", "--", "/init.sh"]

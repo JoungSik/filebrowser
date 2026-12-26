@@ -1,0 +1,7 @@
+[
+  {
+    "path": "docker/licenses/curl-LICENSE",
+    "url": "https://raw.githubusercontent.com/curl/curl/curl-8_16_0/COPYING",
+    "license": "curl"
+  }
+]

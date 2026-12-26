@@ -46,9 +46,7 @@ You can do this by adding them in Settings > User Management > (edit user) > Com
 
 > [!NOTE]
 > 
-> If using Docker and you want to add a new command that is not in the base image then you will need to build a custom Docker image using `filebrowser/filebrowser` as a base image.  For example to add 7z:
-> 
-> ```docker
-> FROM filebrowser/filebrowser
-> RUN sudo apt install p7zip-full
-> ```
+<!-- 수정: 포크의 기본 이미지 구성에 맞게 확장 안내를 변경했습니다. -->
+> 이 포크의 `ghcr.io/joungsik/filebrowser` 이미지는 패키지 관리자를 포함하지 않습니다.
+> 추가 프로그램이 필요하면 별도 빌드 단계에서 준비한 실행 파일을 복사해야 합니다.
+> 추가한 프로그램의 라이선스·의존성·소스 제공 조건도 함께 검토합니다.

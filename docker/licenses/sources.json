@@ -1,0 +1,47 @@
+[
+  {
+    "path": "docker/licenses/sources/busybox-1.37.0.tar.bz2",
+    "url": "https://busybox.net/downloads/busybox-1.37.0.tar.bz2",
+    "sha256": "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4"
+  },
+  {
+    "path": "docker/licenses/sources/musl-1.2.5.tar.gz",
+    "url": "https://distfiles.alpinelinux.org/distfiles/v3.21/musl-1.2.5.tar.gz",
+    "sha256": "a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4"
+  },
+  {
+    "path": "docker/licenses/sources/tini-0.19.0.tar.gz",
+    "url": "https://codeload.github.com/krallin/tini/tar.gz/refs/tags/v0.19.0",
+    "sha256": "0fd35a7030052acd9f58948d1d900fe1e432ee37103c5561554408bdac6bbf0d"
+  },
+  {
+    "path": "docker/licenses/sources/mailcap-2.1.54.tar.xz",
+    "url": "https://distfiles.alpinelinux.org/distfiles/v3.23/mailcap-2.1.54.tar.xz",
+    "sha256": "9a4032202fc0d2b0858f41b167389a9cfe52ac24ec282e6479b90765319de113"
+  },
+  {
+    "path": "docker/licenses/sources/ca-certificates-20260611.tar.bz2",
+    "url": "https://gitlab.alpinelinux.org/alpine/ca-certificates/-/archive/20260611/ca-certificates-20260611.tar.bz2",
+    "sha256": "32ca73f2e81e2b88dc614f12e1ee04a82b1ec5a8e29d9f359ddf8905a0afcbb0"
+  },
+  {
+    "path": "docker/licenses/sources/JSON.sh",
+    "url": "https://raw.githubusercontent.com/dominictarr/JSON.sh/0d5e5c77365f63809bf6e77ef44a1f34b0e05840/JSON.sh",
+    "sha256": "c741d553700f9b1ecf887ea28eda3ad8137a8709985e3f1842fb89dfcb94a18d"
+  },
+  {
+    "path": "docker/licenses/sources/JSON-LICENSE-MIT",
+    "url": "https://raw.githubusercontent.com/dominictarr/JSON.sh/0d5e5c77365f63809bf6e77ef44a1f34b0e05840/LICENSE.MIT",
+    "sha256": "d72dea1a8cdf3f4dfa2f594253d0c5b37baefc76e806f5ecb0e426393edcd505"
+  },
+  {
+    "path": "docker/licenses/sources/GCC-COPYING.RUNTIME",
+    "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-15.2.0/COPYING.RUNTIME",
+    "sha256": "9d6b43ce4d8de0c878bf16b54d8e7a10d9bd42b75178153e3af6a815bdc90f74"
+  },
+  {
+    "path": "docker/licenses/sources/GCC-COPYING3",
+    "url": "https://raw.githubusercontent.com/gcc-mirror/gcc/releases/gcc-15.2.0/COPYING3",
+    "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+  }
+]

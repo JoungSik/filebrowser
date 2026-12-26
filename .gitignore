@@ -29,11 +29,14 @@ yarn-error.log*
 *.sln
 *.sw*
 bin/
-build/
+/build/
 
 # Vue distributable files
 /frontend/dist/*
 !/frontend/dist/.gitkeep
+
+# 수정: 배포 검증 스크립트의 로컬 캐시를 제외합니다.
+__pycache__/
 
 default.nix
 Dockerfile.dev
