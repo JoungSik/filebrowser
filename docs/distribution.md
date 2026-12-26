@@ -87,6 +87,8 @@ python3 scripts/build-images.py
 커밋·태그·푸시·공개는 수행하지 않습니다.
 `scripts/build-images.py --architectures arm64`로 한 아키텍처만 로컬 검사할 수도 있습니다.
 릴리스 CI는 반드시 두 아키텍처를 검사합니다.
+CI는 AMD64·ARM64 네이티브 실행 환경에서 같은 검사를 병렬로 수행합니다.
+두 이미지 검사가 모두 통과하면 검증한 이미지 파일을 공개 작업으로 전달합니다.
 
 GoReleaser는 모든 빌드에서 공개 없는 패키징만 수행합니다.
 `--snapshot`을 사용하되 `snapshot.version_template`에 검증한 포크 버전을 전달합니다.

@@ -99,12 +99,17 @@ jobs:
       - run: task build
 
   distribution:
-    name: 배포물 검증과 공개
+    name: 배포물 검증 ${{ matrix.architecture }}
     needs: ["lint-frontend", "test-frontend", "lint-backend", "test", "build"]
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-      packages: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - architecture: amd64
+            runner: ubuntu-24.04
+          - architecture: arm64
+            runner: ubuntu-24.04-arm
+    runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v6
         with:
@@ -120,8 +125,6 @@ jobs:
           node-version: "24.x"
           cache: "pnpm"
           cache-dependency-path: "frontend/pnpm-lock.yaml"
-      - name: Set up QEMU
-        uses: docker/setup-qemu-action@v4
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@v4
       - name: Install Task
@@ -149,10 +152,13 @@ jobs:
             python3 scripts/release_version.py --package
           fi
       - name: 압축 배포물과 이미지 검증
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
         run: |
           python3 scripts/verify-distribution.py --release --archives dist
-          python3 scripts/build-images.py
+          python3 scripts/build-images.py --architectures "$ARCHITECTURE"
       - name: 검증한 배포물 보관
+        if: matrix.architecture == 'amd64'
         uses: actions/upload-artifact@v4
         with:
           name: filebrowser-distribution
@@ -160,15 +166,54 @@ jobs:
             dist/*.tar.gz
             dist/*.zip
             dist/checksums.txt
-      - name: GHCR 로그인
+            dist/metadata.json
+      - name: 검증한 이미지 저장
         if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') && github.repository == 'JoungSik/filebrowser'
+        env:
+          ARCHITECTURE: ${{ matrix.architecture }}
+        run: docker save "filebrowser-validation:$ARCHITECTURE" --output "$RUNNER_TEMP/image.tar"
+      - name: 검증한 이미지 보관
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') && github.repository == 'JoungSik/filebrowser'
+        uses: actions/upload-artifact@v4
+        with:
+          name: filebrowser-image-${{ matrix.architecture }}
+          path: ${{ runner.temp }}/image.tar
+          retention-days: 1
+
+  publish:
+    name: 검증한 배포물 공개
+    needs: ["distribution"]
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') && github.repository == 'JoungSik/filebrowser'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v6
+      - uses: docker/setup-buildx-action@v4
+      - uses: actions/download-artifact@v5
+        with:
+          name: filebrowser-distribution
+          path: dist
+      - uses: actions/download-artifact@v5
+        with:
+          name: filebrowser-image-amd64
+          path: ${{ runner.temp }}/amd64
+      - uses: actions/download-artifact@v5
+        with:
+          name: filebrowser-image-arm64
+          path: ${{ runner.temp }}/arm64
+      - name: 검증한 이미지 불러오기
+        run: |
+          docker load --input "$RUNNER_TEMP/amd64/image.tar"
+          docker load --input "$RUNNER_TEMP/arm64/image.tar"
+      - name: GHCR 로그인
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: 검증한 배포물 공개
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') && github.repository == 'JoungSik/filebrowser'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
