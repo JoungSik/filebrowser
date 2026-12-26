@@ -17,7 +17,7 @@ tasks:
       GIT_COMMIT:
         sh: git log -n 1 --format=%h
       VERSION:
-        sh: git describe --tags --abbrev=0 --match=v* | cut -c 2-
+        sh: python3 scripts/release_version.py
 
   build:
     desc: Build both frontend and backend
@@ -33,7 +33,7 @@ tasks:
       - task: build:frontend
       - python3 scripts/verify-distribution.py --release
       - goreleaser check
-      - goreleaser release --snapshot --clean --skip=publish
+      - python3 scripts/release_version.py --package
       - python3 scripts/verify-distribution.py --release --archives dist
       - python3 scripts/build-images.py
 

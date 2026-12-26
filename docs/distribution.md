@@ -18,6 +18,22 @@ File Browser 이름을 유지하는 [JoungSik/filebrowser](https://github.com/Jo
 프로그램의 업로드·삭제·이름 변경·이동·다운로드 기능은 유지합니다.
 검색·정렬 규칙 보완은 별도 작업이며 이번 변경에는 포함하지 않습니다.
 
+## 포크 버전 규칙
+
+원본 태그는 유지하고 포크는 독립적인 버전을 사용합니다.
+
+| 구분 | 첫 정식 배포 | 사전 릴리스 예시 |
+| --- | --- | --- |
+| Git 태그·GitHub Release | `fork-v1.0.0` | `fork-v1.0.0-rc.1` |
+| 프로그램 표시·이미지 태그 | `1.0.0` | `1.0.0-rc.1` |
+| 기반 원본 | File Browser v2.63.23 | File Browser v2.63.23 |
+
+버전은 `fork-v` 뒤의 SemVer를 사용합니다. 이미지 태그와 일치하도록 `+` 빌드 메타데이터는 사용하지 않습니다.
+`scripts/release_version.py`가 로컬 빌드와 CI의 버전을 결정합니다.
+태그 없는 개발 빌드는 `0.0.0-dev.<커밋>`으로 시작합니다.
+포크 태그 이후에는 해당 버전에 `-dev.<커밋>`을 붙이고, 미커밋 변경이 있으면 `.dirty`를 붙입니다.
+원본의 `v*` 태그는 포크의 버전 선택과 공개를 유발하지 않습니다.
+
 ## 폰트와 고지
 
 - Roboto 21개를 Google Fonts 공식 Noto Sans·Noto Sans KR WOFF2로 교체했습니다.
@@ -62,7 +78,7 @@ pnpm --dir frontend run test
 pnpm --dir frontend run build
 go test --race ./...
 goreleaser check
-goreleaser release --snapshot --clean --skip=publish
+python3 scripts/release_version.py --package
 python3 scripts/verify-distribution.py --release --archives dist
 python3 scripts/build-images.py
 ```
@@ -71,6 +87,12 @@ python3 scripts/build-images.py
 커밋·태그·푸시·공개는 수행하지 않습니다.
 `scripts/build-images.py --architectures arm64`로 한 아키텍처만 로컬 검사할 수도 있습니다.
 릴리스 CI는 반드시 두 아키텍처를 검사합니다.
+
+GoReleaser는 모든 빌드에서 공개 없는 패키징만 수행합니다.
+`--snapshot`을 사용하되 `snapshot.version_template`에 검증한 포크 버전을 전달합니다.
+정식 배포물에는 `SNAPSHOT` 접미사를 붙이지 않습니다.
+`--release-tag fork-v1.0.0`으로 패키징하면 태그 형식·현재 커밋 일치·미커밋 변경·`origin/master` 포함 여부를 먼저 검사합니다.
+GitHub Release와 이미지 공개는 기존 CI의 배포물 검증을 통과한 뒤 수행합니다.
 
 검사는 잠금 파일·폰트·소스·고지 해시, Go 버전, 실제 압축 배포물의 동봉 자료를 대조합니다.
 이미지에서는 소스·빌드 기록과 실제 바이너리를 대조합니다.
@@ -82,11 +104,13 @@ python3 scripts/build-images.py
 
 1. 작업 브랜치의 변경을 PR로 제출합니다.
 2. PR의 테스트와 배포물 검증을 통과한 뒤 머지 커밋으로 머지합니다.
-3. 승인된 머지 커밋에 `v2.63.24`와 같은 새 태그를 생성하고 푸시합니다.
+3. 승인된 머지 커밋에 `fork-v1.0.0`과 같은 새 태그를 생성하고 푸시합니다.
 4. CI는 다시 검사한 실행 파일과 이미지로 GitHub Release와 GHCR 태그를 공개합니다.
 
 CI는 태그의 커밋이 `master`에 포함되어 있는지도 확인합니다.
-`v2.63.24-rc.1`처럼 하이픈이 있는 태그는 사전 릴리스이며 `latest` 이미지를 갱신하지 않습니다.
+`fork-v1.0.0-rc.1`은 사전 릴리스이며 `latest` 이미지를 갱신하지 않습니다.
+사전 릴리스 여부는 `fork-v`를 제거한 제품 버전으로 판단합니다.
+`fork-v1.0.0`은 정식 릴리스이며 이미지 `1.0.0`과 `latest`를 공개합니다.
 기존 태그는 이동시키지 않습니다.
 원본 프로젝트의 Docker Hub·Homebrew 자격 증명은 필요하지 않습니다.
 CI는 이 저장소의 `GITHUB_TOKEN`과 `contents: write`, `packages: write` 권한을 사용합니다.

@@ -6,7 +6,7 @@ on:
     branches:
       - "master"
     tags:
-      - "v*"
+      - "fork-v*"
   pull_request:
 
 permissions:
@@ -140,13 +140,13 @@ jobs:
       - name: 실행 파일 패키징
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          IS_RELEASE: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') }}
+          IS_RELEASE: ${{ github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') }}
+          RELEASE_TAG: ${{ github.ref_name }}
         run: |
           if [ "$IS_RELEASE" = "true" ]; then
-            git merge-base --is-ancestor HEAD origin/master
-            goreleaser release --clean --skip=publish
+            python3 scripts/release_version.py --package --release-tag "$RELEASE_TAG"
           else
-            goreleaser release --snapshot --clean --skip=publish
+            python3 scripts/release_version.py --package
           fi
       - name: 압축 배포물과 이미지 검증
         run: |
@@ -161,29 +161,30 @@ jobs:
             dist/*.zip
             dist/checksums.txt
       - name: GHCR 로그인
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'JoungSik/filebrowser'
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') && github.repository == 'JoungSik/filebrowser'
         uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - name: 검증한 배포물 공개
-        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v') && github.repository == 'JoungSik/filebrowser'
+        if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/fork-v') && github.repository == 'JoungSik/filebrowser'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
           image=ghcr.io/joungsik/filebrowser
+          version=$(python3 -c 'import json; print(json.load(open("dist/metadata.json"))["version"])')
           for architecture in amd64 arm64; do
-            docker tag "filebrowser-validation:$architecture" "$image:$RELEASE_TAG-$architecture"
-            docker push "$image:$RELEASE_TAG-$architecture"
+            docker tag "filebrowser-validation:$architecture" "$image:$version-$architecture"
+            docker push "$image:$version-$architecture"
           done
-          docker buildx imagetools create --tag "$image:$RELEASE_TAG" "$image:$RELEASE_TAG-amd64" "$image:$RELEASE_TAG-arm64"
-          case "$RELEASE_TAG" in
+          docker buildx imagetools create --tag "$image:$version" "$image:$version-amd64" "$image:$version-arm64"
+          case "$version" in
             *-*) set -- --prerelease ;;
             *)
-              docker buildx imagetools create --tag "$image:latest" "$image:$RELEASE_TAG-amd64" "$image:$RELEASE_TAG-arm64"
+              docker buildx imagetools create --tag "$image:latest" "$image:$version-amd64" "$image:$version-arm64"
               set --
               ;;
           esac
-          gh release create "$RELEASE_TAG" --verify-tag --title "File Browser $RELEASE_TAG" --notes-file docs/release-notes.md "$@" dist/*.tar.gz dist/*.zip dist/checksums.txt
+          gh release create "$RELEASE_TAG" --verify-tag --title "File Browser $version" --notes-file docs/release-notes.md "$@" dist/*.tar.gz dist/*.zip dist/checksums.txt

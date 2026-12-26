@@ -3,6 +3,9 @@ version: 2
 
 project_name: filebrowser
 
+snapshot:
+  version_template: "{{ .Env.FILEBROWSER_VERSION }}"
+
 before:
   hooks:
     - python3 scripts/verify-distribution.py --release
