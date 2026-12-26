@@ -21,6 +21,7 @@ export const useFileStore = defineStore("file", {
   }),
   getters: {
     selectedCount: (state) => state.selected.length,
+    selectedIndexes: (state) => new Set(state.selected),
     // route: () => {
     //   const routerStore = useRouterStore();
     //   return routerStore.router.currentRoute;
@@ -39,7 +40,11 @@ export const useFileStore = defineStore("file", {
       this.multiple = !this.multiple;
     },
     updateRequest(value: Resource | null) {
-      const selectedItems = this.selected.map((i) => this.req?.items[i]);
+      const selectedUrls = new Set(
+        this.selected
+          .map((index) => this.req?.items[index]?.url)
+          .filter(Boolean)
+      );
       this.oldReq = this.req;
       this.req = value;
 
@@ -47,9 +52,7 @@ export const useFileStore = defineStore("file", {
 
       if (!this.req?.items) return;
       this.selected = this.req.items
-        .filter((item) =>
-          selectedItems.some((rItem) => rItem?.url === item.url)
-        )
+        .filter((item) => selectedUrls.has(item.url))
         .map((item) => item.index);
     },
     removeSelected(value: any) {

@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="file-browser">
     <header-bar showMenu showLogo>
       <search />
       <title />
@@ -11,41 +11,8 @@
       />
 
       <template #actions>
-        <template v-if="!isMobile">
-          <action
-            v-if="headerButtons.share"
-            icon="share"
-            :label="t('buttons.share')"
-            show="share"
-          />
-          <action
-            v-if="headerButtons.rename"
-            icon="mode_edit"
-            :label="t('buttons.rename')"
-            show="rename"
-          />
-          <action
-            v-if="headerButtons.copy"
-            id="copy-button"
-            icon="content_copy"
-            :label="t('buttons.copyFile')"
-            show="copy"
-          />
-          <action
-            v-if="headerButtons.move"
-            id="move-button"
-            icon="forward"
-            :label="t('buttons.moveFile')"
-            show="move"
-          />
-          <action
-            v-if="headerButtons.delete"
-            id="delete-button"
-            icon="delete"
-            :label="t('buttons.delete')"
-            show="delete"
-          />
-        </template>
+        <theme-toggle />
+        <selection-actions v-if="!isMobile" primary />
 
         <action
           v-if="headerButtons.shell"
@@ -54,23 +21,11 @@
           @action="layoutStore.toggleShell"
         />
         <action
-          :icon="viewIcon"
-          :label="t('buttons.switchView')"
-          @action="switchView"
-        />
-        <action
           v-if="headerButtons.download"
           icon="file_download"
           :label="t('buttons.download')"
           @action="download"
           :counter="fileStore.selectedCount"
-        />
-        <action
-          v-if="headerButtons.upload"
-          icon="file_upload"
-          id="upload-button"
-          :label="t('buttons.upload')"
-          @action="uploadFunc"
         />
         <action icon="info" :label="t('buttons.info')" show="info" />
         <action
@@ -80,9 +35,24 @@
         />
       </template>
     </header-bar>
+    <input
+      hidden
+      type="file"
+      id="upload-input"
+      @change="uploadInput"
+      multiple
+    />
+    <input
+      hidden
+      type="file"
+      id="upload-folder-input"
+      @change="uploadInput"
+      webkitdirectory
+      multiple
+    />
 
     <div
-      v-if="isMobile"
+      v-if="isMobile && fileStore.selectedCount > 0"
       id="file-selection"
       :class="{
         'file-selection-margin-bottom': fileStore.multiple,
@@ -91,36 +61,7 @@
       <span v-if="fileStore.selectedCount > 0">
         {{ t("prompts.filesSelected", fileStore.selectedCount) }}
       </span>
-      <action
-        v-if="headerButtons.share"
-        icon="share"
-        :label="t('buttons.share')"
-        show="share"
-      />
-      <action
-        v-if="headerButtons.rename"
-        icon="mode_edit"
-        :label="t('buttons.rename')"
-        show="rename"
-      />
-      <action
-        v-if="headerButtons.copy"
-        icon="content_copy"
-        :label="t('buttons.copyFile')"
-        show="copy"
-      />
-      <action
-        v-if="headerButtons.move"
-        icon="forward"
-        :label="t('buttons.moveFile')"
-        show="move"
-      />
-      <action
-        v-if="headerButtons.delete"
-        icon="delete"
-        :label="t('buttons.delete')"
-        show="delete"
-      />
+      <selection-actions primary />
     </div>
 
     <div v-if="layoutStore.loading">
@@ -134,208 +75,213 @@
       </h2>
     </div>
     <template v-else>
-      <div
-        v-if="
-          (fileStore.req?.numDirs ?? 0) + (fileStore.req?.numFiles ?? 0) == 0
-        "
-      >
-        <h2 class="message">
-          <i class="material-icons">sentiment_dissatisfied</i>
-          <span>{{ t("files.lonely") }}</span>
-        </h2>
-        <input
-          style="display: none"
-          type="file"
-          id="upload-input"
-          @change="uploadInput($event)"
-          multiple
-        />
-        <input
-          style="display: none"
-          type="file"
-          id="upload-folder-input"
-          @change="uploadInput($event)"
-          webkitdirectory
-          multiple
-        />
-      </div>
-      <div
-        v-else
-        id="listing"
-        ref="listing"
-        class="file-icons"
-        data-clear-on-click="true"
-        :class="authStore.user?.viewMode ?? ''"
-        @click="handleEmptyAreaClick"
-      >
+      <div class="listing-heading">
         <div>
-          <div class="item header">
-            <div>
-              <p
-                :class="{ active: nameSorted }"
-                class="name"
-                role="button"
-                tabindex="0"
-                @click="sort('name')"
-                :title="t('files.sortByName')"
-                :aria-label="t('files.sortByName')"
-              >
-                <span>{{ t("files.name") }}</span>
-                <i class="material-icons">{{ nameIcon }}</i>
-              </p>
-
-              <p
-                :class="{ active: sizeSorted }"
-                class="size"
-                role="button"
-                tabindex="0"
-                @click="sort('size')"
-                :title="t('files.sortBySize')"
-                :aria-label="t('files.sortBySize')"
-              >
-                <span>{{ t("files.size") }}</span>
-                <i class="material-icons">{{ sizeIcon }}</i>
-              </p>
-              <p
-                :class="{ active: modifiedSorted }"
-                class="modified"
-                role="button"
-                tabindex="0"
-                @click="sort('modified')"
-                :title="t('files.sortByLastModified')"
-                :aria-label="t('files.sortByLastModified')"
-              >
-                <span>{{ t("files.lastModified") }}</span>
-                <i class="material-icons">{{ modifiedIcon }}</i>
-              </p>
+          <h1>{{ fileStore.req?.name || t("sidebar.myFiles") }}</h1>
+          <p>{{ t("files.manageFiles") }}</p>
+        </div>
+        <div class="listing-heading-actions" v-if="headerButtons.upload">
+          <button class="button" @click="layoutStore.showHover('newDir')">
+            <i class="material-icons" aria-hidden="true">create_new_folder</i>
+            {{ t("sidebar.newFolder") }}
+          </button>
+          <button
+            id="upload-button"
+            class="button button--blue"
+            @click="uploadFunc"
+          >
+            <i class="material-icons" aria-hidden="true">file_upload</i>
+            {{ t("buttons.upload") }}
+          </button>
+        </div>
+      </div>
+      <section class="file-panel" :aria-label="t('files.files')">
+        <div class="listing-toolbar">
+          <label class="listing-select-all">
+            <input
+              type="checkbox"
+              :checked="allSelected"
+              :indeterminate="fileStore.selectedCount > 0 && !allSelected"
+              :disabled="!fileStore.req?.items.length"
+              @change="toggleSelectAll"
+            />
+            <span>{{ t("files.selectAll") }}</span>
+            <span class="listing-count">{{
+              fileStore.req?.items.length ?? 0
+            }}</span>
+          </label>
+          <div class="listing-controls">
+            <select
+              :aria-label="t('files.sortBy')"
+              :value="fileStore.req?.sorting.by"
+              :disabled="isSavingPreference"
+              @change="changeSort"
+            >
+              <option value="name">{{ t("files.sortByName") }}</option>
+              <option value="modified">
+                {{ t("files.sortByLastModified") }}
+              </option>
+              <option value="size">{{ t("files.sortBySize") }}</option>
+            </select>
+            <action
+              :icon="ascOrdered ? 'arrow_upward' : 'arrow_downward'"
+              :label="t(ascOrdered ? 'files.descending' : 'files.ascending')"
+              :disabled="isSavingPreference"
+              @action="sort(fileStore.req?.sorting.by || 'name')"
+            />
+            <div
+              class="listing-view-options"
+              role="group"
+              :aria-label="t('buttons.switchView')"
+            >
+              <action
+                v-for="mode in viewModes"
+                :key="mode.value"
+                :icon="mode.icon"
+                :label="t(mode.label)"
+                :aria-pressed="authStore.user?.viewMode === mode.value"
+                :disabled="isSavingPreference"
+                @action="switchView(mode.value)"
+              />
             </div>
           </div>
         </div>
-
-        <h2 data-clear-on-click="true" v-if="fileStore.req?.numDirs ?? false">
-          {{ t("files.folders") }}
-        </h2>
         <div
-          v-if="fileStore.req?.numDirs ?? false"
-          data-clear-on-click="true"
-          @contextmenu="showContextMenu"
+          v-if="
+            (fileStore.req?.numDirs ?? 0) + (fileStore.req?.numFiles ?? 0) == 0
+          "
         >
-          <item
-            v-for="item in dirs"
-            :key="base64(item.name)"
-            v-bind:index="item.index"
-            v-bind:name="item.name"
-            v-bind:isDir="item.isDir"
-            v-bind:url="item.url"
-            v-bind:modified="item.modified"
-            v-bind:type="item.type"
-            v-bind:size="item.size"
-            v-bind:path="item.path"
-          >
-          </item>
+          <h2 class="message">
+            <i class="material-icons">sentiment_dissatisfied</i>
+            <span>{{ t("files.lonely") }}</span>
+          </h2>
         </div>
-
-        <h2 data-clear-on-click="true" v-if="fileStore.req?.numFiles ?? false">
-          {{ t("files.files") }}
-        </h2>
         <div
-          v-if="fileStore.req?.numFiles ?? false"
+          v-else
+          id="listing"
+          ref="listing"
+          class="file-icons"
           data-clear-on-click="true"
-          @contextmenu="showContextMenu"
+          :class="authStore.user?.viewMode ?? ''"
+          @click="handleEmptyAreaClick"
         >
-          <item
-            v-for="item in files"
-            :key="base64(item.name)"
-            v-bind:index="item.index"
-            v-bind:name="item.name"
-            v-bind:isDir="item.isDir"
-            v-bind:url="item.url"
-            v-bind:modified="item.modified"
-            v-bind:type="item.type"
-            v-bind:size="item.size"
-            v-bind:path="item.path"
-          >
-          </item>
-        </div>
-        <context-menu
-          :show="isContextMenuVisible"
-          :pos="contextMenuPos"
-          @hide="hideContextMenu"
-        >
-          <action
-            v-if="headerButtons.share"
-            icon="share"
-            :label="t('buttons.share')"
-            show="share"
-          />
-          <action
-            v-if="headerButtons.rename"
-            icon="mode_edit"
-            :label="t('buttons.rename')"
-            show="rename"
-          />
-          <action
-            v-if="headerButtons.copy"
-            id="copy-button"
-            icon="content_copy"
-            :label="t('buttons.copyFile')"
-            show="copy"
-          />
-          <action
-            v-if="headerButtons.move"
-            id="move-button"
-            icon="forward"
-            :label="t('buttons.moveFile')"
-            show="move"
-          />
-          <action
-            v-if="headerButtons.delete"
-            id="delete-button"
-            icon="delete"
-            :label="t('buttons.delete')"
-            show="delete"
-          />
-          <action
-            v-if="headerButtons.download"
-            icon="file_download"
-            :label="t('buttons.download')"
-            @action="download"
-            :counter="fileStore.selectedCount"
-          />
-          <action icon="info" :label="t('buttons.info')" show="info" />
-        </context-menu>
+          <div>
+            <div class="item header">
+              <div>
+                <p
+                  :class="{ active: nameSorted }"
+                  class="name"
+                  role="button"
+                  tabindex="0"
+                  @click="sort('name')"
+                  @keydown.enter.prevent="sort('name')"
+                  @keydown.space.prevent="sort('name')"
+                  :title="t('files.sortByName')"
+                  :aria-label="t('files.sortByName')"
+                >
+                  <span>{{ t("files.name") }}</span>
+                  <i class="material-icons">{{ nameIcon }}</i>
+                </p>
 
-        <input
-          style="display: none"
-          type="file"
-          id="upload-input"
-          @change="uploadInput($event)"
-          multiple
-        />
-        <input
-          style="display: none"
-          type="file"
-          id="upload-folder-input"
-          @change="uploadInput($event)"
-          webkitdirectory
-          multiple
-        />
+                <p
+                  :class="{ active: sizeSorted }"
+                  class="size"
+                  role="button"
+                  tabindex="0"
+                  @click="sort('size')"
+                  @keydown.enter.prevent="sort('size')"
+                  @keydown.space.prevent="sort('size')"
+                  :title="t('files.sortBySize')"
+                  :aria-label="t('files.sortBySize')"
+                >
+                  <span>{{ t("files.size") }}</span>
+                  <i class="material-icons">{{ sizeIcon }}</i>
+                </p>
+                <p
+                  :class="{ active: modifiedSorted }"
+                  class="modified"
+                  role="button"
+                  tabindex="0"
+                  @click="sort('modified')"
+                  @keydown.enter.prevent="sort('modified')"
+                  @keydown.space.prevent="sort('modified')"
+                  :title="t('files.sortByLastModified')"
+                  :aria-label="t('files.sortByLastModified')"
+                >
+                  <span>{{ t("files.lastModified") }}</span>
+                  <i class="material-icons">{{ modifiedIcon }}</i>
+                </p>
+              </div>
+            </div>
+          </div>
 
-        <div :class="{ active: fileStore.multiple }" id="multiple-selection">
-          <p>{{ t("files.multipleSelectionEnabled") }}</p>
-          <div
-            @click="() => (fileStore.multiple = false)"
-            tabindex="0"
-            role="button"
-            :title="t('buttons.clear')"
-            :aria-label="t('buttons.clear')"
-            class="action"
-          >
-            <i class="material-icons">clear</i>
+          <template v-for="group in visibleGroups" :key="group.label">
+            <h2 data-clear-on-click="true">{{ t(group.label) }}</h2>
+            <div
+              class="listing-group"
+              data-clear-on-click="true"
+              @contextmenu="showContextMenu"
+            >
+              <item
+                v-for="item in group.items"
+                :key="item.url"
+                :index="item.index"
+                :name="item.name"
+                :is-dir="item.isDir"
+                :url="item.url"
+                :modified="item.modified"
+                :type="item.type"
+                :size="item.size"
+                :path="item.path"
+              />
+            </div>
+          </template>
+
+          <div :class="{ active: fileStore.multiple }" id="multiple-selection">
+            <p>{{ t("files.multipleSelectionEnabled") }}</p>
+            <div
+              @click="() => (fileStore.multiple = false)"
+              tabindex="0"
+              role="button"
+              :title="t('buttons.clear')"
+              :aria-label="t('buttons.clear')"
+              class="action"
+            >
+              <i class="material-icons">clear</i>
+            </div>
           </div>
         </div>
-      </div>
+        <footer class="listing-footer" role="status">
+          <span
+            >{{
+              t("files.folderCount", { count: fileStore.req?.numDirs ?? 0 })
+            }}
+            ·
+            {{
+              t("files.fileCount", { count: fileStore.req?.numFiles ?? 0 })
+            }}</span
+          >
+          <span>{{
+            t("files.selectionCount", { count: fileStore.selectedCount })
+          }}</span>
+        </footer>
+      </section>
     </template>
+    <context-menu
+      :show="isContextMenuVisible"
+      :pos="contextMenuPos"
+      @hide="hideContextMenu"
+    >
+      <selection-actions />
+      <action
+        v-if="headerButtons.download"
+        icon="file_download"
+        :label="t('buttons.download')"
+        @action="download"
+        :counter="fileStore.selectedCount"
+      />
+      <action icon="info" :label="t('buttons.info')" show="info" />
+    </context-menu>
   </div>
 </template>
 
@@ -348,16 +294,16 @@ import { useLayoutStore } from "@/stores/layout";
 import { users, files as api } from "@/api";
 import { enableExec } from "@/utils/constants";
 import * as upload from "@/utils/upload";
-import buttons from "@/utils/buttons";
-import css from "@/utils/css";
+import { useFileUpload } from "@/composables/useFileUpload";
 import { throttle } from "lodash-es";
-import { Base64 } from "js-base64";
 
 import HeaderBar from "@/components/header/HeaderBar.vue";
 import Action from "@/components/header/Action.vue";
 import Search from "@/components/Search.vue";
 import Item from "@/components/files/ListingItem.vue";
+import SelectionActions from "@/components/files/SelectionActions.vue";
 import ContextMenu from "@/components/ContextMenu.vue";
+import ThemeToggle from "@/components/header/ThemeToggle.vue";
 import {
   computed,
   inject,
@@ -373,7 +319,6 @@ import { storeToRefs } from "pinia";
 import { removePrefix } from "@/api/utils";
 
 const showLimit = ref<number>(50);
-const columnWidth = ref<number>(280);
 const dragCounter = ref<number>(0);
 const width = ref<number>(window.innerWidth);
 const itemWeight = ref<number>(0);
@@ -388,6 +333,7 @@ const fileStore = useFileStore();
 const layoutStore = useLayoutStore();
 
 const { req } = storeToRefs(fileStore);
+const { uploadInput, submitUpload } = useFileUpload();
 
 const route = useRoute();
 onBeforeRouteUpdate(() => {
@@ -397,6 +343,30 @@ onBeforeRouteUpdate(() => {
 const { t } = useI18n();
 
 const listing = ref<HTMLElement | null>(null);
+const isSavingPreference = ref(false);
+const viewModes: { value: ViewModeType; icon: string; label: string }[] = [
+  { value: "list", icon: "view_list", label: "files.listView" },
+  { value: "mosaic", icon: "grid_view", label: "files.gridView" },
+  {
+    value: "mosaic gallery",
+    icon: "photo_library",
+    label: "files.galleryView",
+  },
+];
+const allSelected = computed(
+  () =>
+    !!fileStore.req?.items.length &&
+    fileStore.selectedCount === fileStore.req.items.length
+);
+const toggleSelectAll = () => {
+  fileStore.selected = allSelected.value
+    ? []
+    : (fileStore.req?.items.map((item) => item.index) ?? []);
+};
+const changeSort = (event: Event) => {
+  const by = (event.target as HTMLSelectElement).value;
+  void sort(by, by === "name");
+};
 
 const nameSorted = computed(() =>
   fileStore.req ? fileStore.req.sorting.by === "name" : false
@@ -414,11 +384,9 @@ const ascOrdered = computed(() =>
   fileStore.req ? fileStore.req.sorting.asc : false
 );
 
-const dirs = computed(() => items.value.dirs.slice(0, showLimit.value));
-
 const items = computed(() => {
-  const dirs: any[] = [];
-  const files: any[] = [];
+  const dirs: ResourceItem[] = [];
+  const files: ResourceItem[] = [];
 
   fileStore.req?.items.forEach((item) => {
     if (item.isDir) {
@@ -431,13 +399,21 @@ const items = computed(() => {
   return { dirs, files };
 });
 
-const files = computed((): Resource[] => {
-  let _showLimit = showLimit.value - items.value.dirs.length;
-
-  if (_showLimit < 0) _showLimit = 0;
-
-  return items.value.files.slice(0, _showLimit);
-});
+const visibleGroups = computed(() =>
+  [
+    {
+      label: "files.folders",
+      items: items.value.dirs.slice(0, showLimit.value),
+    },
+    {
+      label: "files.files",
+      items: items.value.files.slice(
+        0,
+        Math.max(0, showLimit.value - items.value.dirs.length)
+      ),
+    },
+  ].filter((group) => group.items.length > 0)
+);
 
 const nameIcon = computed(() => {
   if (nameSorted.value && !ascOrdered.value) {
@@ -463,30 +439,11 @@ const modifiedIcon = computed(() => {
   return "arrow_upward";
 });
 
-const viewIcon = computed(() => {
-  const icons = {
-    list: "view_module",
-    mosaic: "grid_view",
-    "mosaic gallery": "view_list",
-  };
-  return authStore.user === null
-    ? icons["list"]
-    : icons[authStore.user.viewMode];
-});
-
 const headerButtons = computed(() => {
   return {
     upload: authStore.user?.perm.create,
     download: authStore.user?.perm.download,
     shell: authStore.user?.perm.execute && enableExec,
-    delete: fileStore.selectedCount > 0 && authStore.user?.perm.delete,
-    rename: fileStore.selectedCount === 1 && authStore.user?.perm.rename,
-    share:
-      fileStore.selectedCount === 1 &&
-      authStore.user?.perm.share &&
-      authStore.user?.perm.download,
-    move: fileStore.selectedCount > 0 && authStore.user?.perm.rename,
-    copy: fileStore.selectedCount > 0 && authStore.user?.perm.create,
   };
 });
 
@@ -512,9 +469,6 @@ watch(req, () => {
 });
 
 onMounted(() => {
-  // Check the columns size for the first time.
-  columnsResize();
-
   // How much every listing item affects the window height
   setItemWeight();
 
@@ -541,6 +495,8 @@ onBeforeUnmount(() => {
   window.removeEventListener("keydown", keyEvent);
   window.removeEventListener("scroll", scrollEvent);
   window.removeEventListener("resize", windowsResize);
+  scrollEvent.cancel();
+  windowsResize.cancel();
 
   if (authStore.user && !authStore.user?.perm.create) return;
   document.removeEventListener("dragover", preventDefault);
@@ -549,9 +505,20 @@ onBeforeUnmount(() => {
   document.removeEventListener("drop", drop);
 });
 
-const base64 = (name: string) => Base64.encodeURI(name);
-
 const keyEvent = (event: KeyboardEvent) => {
+  if (event.isComposing) return;
+  if (
+    (event.ctrlKey || event.metaKey) &&
+    event.key.toLowerCase() === "k" &&
+    layoutStore.currentPrompt === null
+  ) {
+    event.preventDefault();
+    openSearch();
+    return;
+  }
+  const target = event.target as HTMLElement;
+  if (target?.closest?.('input, textarea, select, [contenteditable="true"]'))
+    return;
   // No prompts are shown
   if (layoutStore.currentPrompt !== null) {
     return;
@@ -598,16 +565,7 @@ const keyEvent = (event: KeyboardEvent) => {
       break;
     case "a":
       event.preventDefault();
-      for (const file of items.value.files) {
-        if (fileStore.selected.indexOf(file.index) === -1) {
-          fileStore.selected.push(file.index);
-        }
-      }
-      for (const dir of items.value.dirs) {
-        if (fileStore.selected.indexOf(dir.index) === -1) {
-          fileStore.selected.push(dir.index);
-        }
-      }
+      fileStore.selected = fileStore.req?.items.map((item) => item.index) ?? [];
       break;
     case "s":
       event.preventDefault();
@@ -733,24 +691,12 @@ const paste = async (event: Event) => {
   action(false, false);
 };
 
-const columnsResize = () => {
-  // Update the columns size based on the window width.
-  const items_ = css(["#listing.mosaic .item", ".mosaic#listing .item"]);
-  if (items_ === null) return;
-
-  let columns = Math.floor(
-    (document.querySelector("main")?.offsetWidth ?? 0) / columnWidth.value
-  );
-  if (columns === 0) columns = 1;
-  items_.style.width = `calc(${100 / columns}% - 1em)`;
-};
-
 const scrollEvent = throttle(() => {
   const totalItems =
     (fileStore.req?.numDirs ?? 0) + (fileStore.req?.numFiles ?? 0);
 
   // All items are displayed
-  if (showLimit.value >= totalItems) return;
+  if (showLimit.value >= totalItems || itemWeight.value <= 0) return;
 
   const currentPos = window.innerHeight + window.scrollY;
 
@@ -810,9 +756,8 @@ const drop = async (event: DragEvent) => {
     el.classList.contains("item") &&
     el.dataset.dir === "true"
   ) {
-    // Get url from ListingItem instance
-    // TODO: Don't know what is happening here
-    path = el.__vue__.url;
+    if (!el.dataset.url) return;
+    path = el.dataset.url;
 
     try {
       (await api.fetch(path)).items;
@@ -822,105 +767,7 @@ const drop = async (event: DragEvent) => {
     }
   }
 
-  // Checking the destination hits the server, so show it is working rather
-  // than leaving the action looking inert until the upload starts.
-  buttons.loading("upload");
-  const conflict = await upload.checkConflict(files, path);
-
-  const preselect = removePrefix(path) + (files[0].fullPath || files[0].name);
-
-  if (conflict.length > 0) {
-    buttons.done("upload");
-    layoutStore.showHover({
-      prompt: "resolve-conflict",
-      props: {
-        conflict: conflict,
-        isUploadAction: true,
-      },
-      confirm: (event: Event, result: Array<ConflictingResource>) => {
-        event.preventDefault();
-        layoutStore.closeHovers();
-        for (let i = result.length - 1; i >= 0; i--) {
-          const item = result[i];
-          if (item.checked.length == 2) {
-            continue;
-          } else if (item.checked.length == 1 && item.checked[0] == "origin") {
-            files[item.index].overwrite = true;
-          } else {
-            files.splice(item.index, 1);
-          }
-        }
-        if (files.length > 0) {
-          upload.handleFiles(files, path);
-          fileStore.preselect = preselect;
-        }
-      },
-    });
-
-    return;
-  }
-
-  upload.handleFiles(files, path);
-  fileStore.preselect = preselect;
-};
-
-const uploadInput = async (event: Event) => {
-  const files = (event.currentTarget as HTMLInputElement)?.files;
-  if (files === null) return;
-
-  const folder_upload = !!files[0].webkitRelativePath;
-
-  const uploadFiles: UploadList = [];
-  for (let i = 0; i < files.length; i++) {
-    const file = files[i];
-    const fullPath = folder_upload ? file.webkitRelativePath : undefined;
-    uploadFiles.push({
-      file,
-      name: file.name,
-      size: file.size,
-      isDir: false,
-      fullPath,
-    });
-  }
-
-  const path = route.path.endsWith("/") ? route.path : route.path + "/";
-
-  // Checking the destination hits the server, so show it is working rather
-  // than leaving the action looking inert until the upload starts.
-  buttons.loading("upload");
-  const conflict = await upload.checkConflict(uploadFiles, path);
-
-  if (conflict.length > 0) {
-    buttons.done("upload");
-    layoutStore.showHover({
-      prompt: "resolve-conflict",
-      props: {
-        conflict: conflict,
-        isUploadAction: true,
-      },
-      confirm: (event: Event, result: Array<ConflictingResource>) => {
-        event.preventDefault();
-        layoutStore.closeHovers();
-        for (let i = result.length - 1; i >= 0; i--) {
-          const item = result[i];
-          if (item.checked.length == 2) {
-            continue;
-          } else if (item.checked.length == 1 && item.checked[0] == "origin") {
-            uploadFiles[item.index].overwrite = true;
-          } else {
-            uploadFiles.splice(item.index, 1);
-          }
-        }
-        if (uploadFiles.length > 0) {
-          upload.handleFiles(uploadFiles, path);
-        }
-      },
-    });
-
-    return;
-  }
-
-  upload.handleFiles(uploadFiles, path);
+  await submitUpload(files, path);
 };
 
 const resetOpacity = () => {
@@ -931,34 +778,23 @@ const resetOpacity = () => {
   });
 };
 
-const sort = async (by: string) => {
-  let asc = false;
-
-  if (by === "name") {
-    if (nameIcon.value === "arrow_upward") {
-      asc = true;
-    }
-  } else if (by === "size") {
-    if (sizeIcon.value === "arrow_upward") {
-      asc = true;
-    }
-  } else if (by === "modified") {
-    if (modifiedIcon.value === "arrow_upward") {
-      asc = true;
-    }
-  }
-
+const sort = async (
+  by: string,
+  asc = fileStore.req?.sorting.by === by ? !ascOrdered.value : by === "name"
+) => {
+  if (isSavingPreference.value || !authStore.user) return;
+  isSavingPreference.value = true;
   try {
-    if (authStore.user?.id) {
-      await users.update({ id: authStore.user?.id, sorting: { by, asc } }, [
-        "sorting",
-      ]);
-    }
+    await users.update({ id: authStore.user.id, sorting: { by, asc } }, [
+      "sorting",
+    ]);
+    authStore.updateUser({ sorting: { by, asc } });
+    fileStore.reload = true;
   } catch (e: any) {
     $showError(e);
+  } finally {
+    isSavingPreference.value = false;
   }
-
-  fileStore.reload = true;
 };
 
 const openSearch = () => {
@@ -971,7 +807,6 @@ const toggleMultipleSelection = () => {
 };
 
 const windowsResize = throttle(() => {
-  columnsResize();
   width.value = window.innerWidth;
 
   // Listing element is not displayed
@@ -1015,27 +850,26 @@ const download = () => {
   });
 };
 
-const switchView = async () => {
+const switchView = async (viewMode: ViewModeType) => {
+  if (
+    isSavingPreference.value ||
+    !authStore.user ||
+    authStore.user.viewMode === viewMode
+  )
+    return;
   layoutStore.closeHovers();
-
-  const modes = {
-    list: "mosaic",
-    mosaic: "mosaic gallery",
-    "mosaic gallery": "list",
-  };
-
-  const data = {
-    id: authStore.user?.id,
-    viewMode: (modes[authStore.user?.viewMode ?? "list"] ||
-      "list") as ViewModeType,
-  };
-
-  users.update(data, ["viewMode"]).catch($showError);
-
-  authStore.updateUser(data);
-
-  setItemWeight();
-  fillWindow();
+  isSavingPreference.value = true;
+  try {
+    await users.update({ id: authStore.user.id, viewMode }, ["viewMode"]);
+    authStore.updateUser({ viewMode });
+    await nextTick();
+    setItemWeight();
+    fillWindow();
+  } catch (error) {
+    $showError(error instanceof Error ? error : String(error));
+  } finally {
+    isSavingPreference.value = false;
+  }
 };
 
 const uploadFunc = () => {
@@ -1057,11 +891,12 @@ const setItemWeight = () => {
   if (itemQuantity > showLimit.value) itemQuantity = showLimit.value;
 
   // How much every listing item affects the window height
-  itemWeight.value = listing.value.offsetHeight / itemQuantity;
+  itemWeight.value =
+    itemQuantity > 0 ? listing.value.offsetHeight / itemQuantity : 0;
 };
 
 const fillWindow = (fit = false) => {
-  if (fileStore.req === null) return;
+  if (fileStore.req === null || itemWeight.value <= 0) return;
 
   const totalItems = fileStore.req.numDirs + fileStore.req.numFiles;
 
@@ -1086,14 +921,15 @@ const revealPreviousItem = () => {
   if (!fileStore.req || !fileStore.oldReq) return;
 
   const index = fileStore.selected[0];
-  if (index === undefined) return;
+  if (index === undefined || itemWeight.value <= 0) return;
 
   showLimit.value =
     index + Math.ceil((window.innerHeight * 2) / itemWeight.value);
 
   nextTick(() => {
-    const items = document.querySelectorAll("#listing .item");
-    items[index].scrollIntoView({ block: "center" });
+    document
+      .querySelector('#listing .item[aria-selected="true"]')
+      ?.scrollIntoView({ block: "center" });
   });
 
   return true;
@@ -1122,10 +958,6 @@ const handleEmptyAreaClick = (e: MouseEvent) => {
 };
 </script>
 <style scoped>
-#listing {
-  min-height: calc(100vh - 8rem);
-}
-
 .file-selection-margin-bottom {
   margin-bottom: 3.5rem;
 }

@@ -22,6 +22,9 @@
         :aria-label="$t('search.search')"
         :placeholder="$t('search.search')"
       />
+      <kbd v-if="!active" class="search-shortcut" aria-hidden="true"
+        >⌘ / Ctrl K</kbd
+      >
       <i
         v-show="ongoing"
         class="material-icons spin"

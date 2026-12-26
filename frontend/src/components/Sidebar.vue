@@ -1,14 +1,15 @@
 <template>
   <div v-show="active" @click="closeHovers" class="overlay"></div>
-  <nav :class="{ active }">
+  <nav id="sidebar" :class="{ active }">
+    <router-link class="sidebar-brand" to="/files/" @click="closeHovers">
+      <img :src="logoURL" alt="" />
+      <span>{{ name }}</span>
+    </router-link>
     <template v-if="isLoggedIn">
-      <button @click="toAccountSettings" class="action">
-        <i class="material-icons">person</i>
-        <span>{{ user.username }}</span>
-      </button>
       <button
         class="action"
         @click="toRoot"
+        :class="{ 'is-current': isFiles }"
         :aria-label="$t('sidebar.myFiles')"
         :title="$t('sidebar.myFiles')"
       >
@@ -85,37 +86,59 @@
       </router-link>
     </template>
 
-    <div
-      class="credits"
-      v-if="isFiles && !disableUsedPercentage"
-      style="width: 90%; margin: 2em 2.5em 3em 2.5em"
-    >
-      <progress-bar :val="usage.usedPercentage" size="small"></progress-bar>
-      <br />
-      {{ $t("sidebar.diskUsed", { used: usage.used, total: usage.total }) }}
-    </div>
-
-    <p class="credits">
-      <span>
-        <span v-if="disableExternal">File Browser</span>
-        <a
-          v-else
-          rel="noopener noreferrer"
-          target="_blank"
-          href="https://github.com/filebrowser/filebrowser"
-          >File Browser</a
+    <div class="sidebar-bottom">
+      <div class="sidebar-storage" v-if="isFiles && !disableUsedPercentage">
+        <span
+          ><i class="material-icons" aria-hidden="true">storage</i
+          >{{ $t("sidebar.storage") }}</span
         >
-        <span> {{ " " }} {{ version }}</span>
-      </span>
-      <span>
-        <a @click="help">{{ $t("sidebar.help") }}</a>
-      </span>
-    </p>
+        <template v-if="usage">
+          <progress
+            :value="usage.usedPercentage"
+            max="100"
+            :aria-label="$t('sidebar.storage')"
+          ></progress>
+          <small>{{
+            $t("sidebar.diskUsed", { used: usage.used, total: usage.total })
+          }}</small>
+        </template>
+        <small v-else>{{ $t("sidebar.storageUnavailable") }}</small>
+      </div>
+      <button
+        v-if="isLoggedIn"
+        @click="toAccountSettings"
+        class="action sidebar-account"
+        :title="$t('settings.profileSettings')"
+      >
+        <span class="account-avatar">{{
+          user.username.slice(0, 2).toUpperCase()
+        }}</span>
+        <span>{{ user.username }}</span>
+        <i class="material-icons" aria-hidden="true">manage_accounts</i>
+      </button>
+
+      <p class="credits">
+        <span>
+          <span v-if="disableExternal">File Browser</span>
+          <a
+            v-else
+            rel="noopener noreferrer"
+            target="_blank"
+            href="https://github.com/filebrowser/filebrowser"
+            >File Browser</a
+          >
+          <span> {{ " " }} {{ version }}</span>
+        </span>
+        <span>
+          <a @click="help">{{ $t("sidebar.help") }}</a>
+        </span>
+      </p>
+    </div>
   </nav>
 </template>
 
 <script>
-import { reactive } from "vue";
+import { ref } from "vue";
 import { mapActions, mapState } from "pinia";
 import { useAuthStore } from "@/stores/auth";
 import { useFileStore } from "@/stores/file";
@@ -131,31 +154,29 @@ import {
   noAuth,
   logoutPage,
   loginPage,
+  name,
+  logoURL,
 } from "@/utils/constants";
 import { files as api } from "@/api";
-import ProgressBar from "@/components/ProgressBar.vue";
 import prettyBytes from "pretty-bytes";
-
-const USAGE_DEFAULT = { used: "0 B", total: "0 B", usedPercentage: 0 };
 
 export default {
   name: "sidebar",
   setup() {
-    const usage = reactive(USAGE_DEFAULT);
+    const usage = ref(null);
     return { usage, usageAbortController: new AbortController() };
-  },
-  components: {
-    ProgressBar,
   },
   inject: ["$showError"],
   computed: {
     ...mapState(useAuthStore, ["user", "isLoggedIn"]),
-    ...mapState(useFileStore, ["isFiles", "reload"]),
+    ...mapState(useFileStore, ["isFiles", "req"]),
     ...mapState(useLayoutStore, ["currentPromptName"]),
     active() {
       return this.currentPromptName === "sidebar";
     },
     signup: () => signup,
+    name: () => name,
+    logoURL: () => logoURL,
     hideLoginButton: () => hideLoginButton,
     version: () => version,
     disableExternal: () => disableExternal,
@@ -168,24 +189,28 @@ export default {
       this.usageAbortController.abort();
     },
     async fetchUsage() {
-      const path = this.$route.path.endsWith("/")
-        ? this.$route.path
-        : this.$route.path + "/";
-      let usageStats = USAGE_DEFAULT;
-      if (this.disableUsedPercentage) {
-        return Object.assign(this.usage, usageStats);
-      }
+      this.abortOngoingFetchUsage();
+      this.usage = null;
+      if (this.disableUsedPercentage || !this.req?.isDir || !this.isLoggedIn)
+        return;
+      const controller = new AbortController();
+      this.usageAbortController = controller;
       try {
-        this.abortOngoingFetchUsage();
-        this.usageAbortController = new AbortController();
-        const usage = await api.usage(path, this.usageAbortController.signal);
-        usageStats = {
+        const usage = await api.usage(this.req.url, controller.signal);
+        if (controller.signal.aborted) return;
+        this.usage = {
           used: prettyBytes(usage.used, { binary: true }),
           total: prettyBytes(usage.total, { binary: true }),
-          usedPercentage: Math.round((usage.used / usage.total) * 100),
+          usedPercentage:
+            usage.total > 0
+              ? Math.min(
+                  100,
+                  Math.max(0, Math.round((usage.used / usage.total) * 100))
+                )
+              : 0,
         };
-      } finally {
-        return Object.assign(this.usage, usageStats);
+      } catch {
+        if (!controller.signal.aborted) this.usage = null;
       }
     },
     toRoot() {
@@ -206,11 +231,9 @@ export default {
     logout: auth.logout,
   },
   watch: {
-    $route: {
-      handler(to) {
-        if (to.path.includes("/files")) {
-          this.fetchUsage();
-        }
+    req: {
+      handler() {
+        this.fetchUsage();
       },
       immediate: true,
     },

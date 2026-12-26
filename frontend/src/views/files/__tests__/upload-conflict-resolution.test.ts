@@ -226,4 +226,39 @@ describe("upload conflict resolution", () => {
 
     expect(uploadFlags()).toEqual([true, false]);
   });
+
+  it.each([FileListing, UploadPrompt])(
+    "파일 선택을 취소하면 조회와 업로드를 시작하지 않습니다",
+    async (component) => {
+      const bindings = setup(component);
+      await bindings.uploadInput({ currentTarget: { files: [] } });
+      expect(harness.checkConflict).not.toHaveBeenCalled();
+      expect(harness.handleFiles).not.toHaveBeenCalled();
+    }
+  );
+
+  it("선택한 파일의 폴더 경로를 보존하고 입력을 초기화합니다", async () => {
+    harness.checkConflict.mockResolvedValue([]);
+    const input = {
+      files: [
+        { name: "파일.txt", size: 12, webkitRelativePath: "폴더/파일.txt" },
+      ],
+      value: "파일.txt",
+    };
+    await setup(FileListing).uploadInput({ currentTarget: input });
+    expect(input.value).toBe("");
+    expect(harness.handleFiles).toHaveBeenCalledWith(
+      [expect.objectContaining({ fullPath: "폴더/파일.txt" })],
+      "/files/target/"
+    );
+  });
+
+  it("충돌 확인에 실패하면 업로드를 시작하지 않습니다", async () => {
+    harness.checkConflict.mockRejectedValue(new Error("조회 실패"));
+    await setup(FileListing).uploadInput({
+      currentTarget: { files: [file("문서.txt").file] },
+    });
+    expect(harness.handleFiles).not.toHaveBeenCalled();
+    expect(harness.showHover).not.toHaveBeenCalled();
+  });
 });

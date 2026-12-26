@@ -96,7 +96,18 @@
       "semicolon": "Semicolon (;)",
       "both": "Both (,) and (;)"
     },
-    "fileEncoding": "File Encoding"
+    "fileEncoding": "File Encoding",
+    "manageFiles": "Keep your files organized in one place.",
+    "selectAll": "Select all",
+    "sortBy": "Sort by",
+    "ascending": "Sort ascending",
+    "descending": "Sort descending",
+    "listView": "List view",
+    "gridView": "Grid view",
+    "galleryView": "Gallery view",
+    "folderCount": "{count} folders",
+    "fileCount": "{count} files",
+    "selectionCount": "{count} selected"
   },
   "help": {
     "click": "select file or directory",
@@ -297,7 +308,9 @@
     "preview": "Preview",
     "settings": "Settings",
     "signup": "Signup",
-    "siteSettings": "Site Settings"
+    "siteSettings": "Site Settings",
+    "storage": "Server storage",
+    "storageUnavailable": "Storage information is unavailable."
   },
   "success": {
     "linkCopied": "Link copied!"
