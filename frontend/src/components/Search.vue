@@ -1,3 +1,4 @@
+<!-- 수정: 조합 입력과 요청 취소를 처리하고 검색어가 바뀔 때만 결과를 초기화합니다. -->
 <template>
   <div id="search" @click="open" v-bind:class="{ active, ongoing }">
     <div id="input">
@@ -14,8 +15,7 @@
       <i v-else class="material-icons">search</i>
       <input
         type="text"
-        @keyup.exact="keyup"
-        @keyup.enter="submit"
+        @keydown="keydown"
         ref="input"
         :autofocus="active"
         v-model.trim="prompt"
@@ -77,11 +77,14 @@ import { useLayoutStore } from "@/stores/layout";
 
 import url from "@/utils/url";
 import { search } from "@/api";
+import type { SearchResult } from "@/api/search";
 import { computed, inject, onMounted, ref, watch, onUnmounted } from "vue";
 import { useI18n } from "vue-i18n";
 import { useRoute } from "vue-router";
 import { storeToRefs } from "pinia";
 import { StatusError } from "@/api/utils";
+
+const IME_KEY_CODE = 229;
 
 const boxes = {
   image: { label: "images", icon: "insert_photo" },
@@ -99,7 +102,7 @@ const { currentPromptName } = storeToRefs(layoutStore);
 const prompt = ref<string>("");
 const active = ref<boolean>(false);
 const ongoing = ref<boolean>(false);
-const results = ref<any[]>([]);
+const results = ref<SearchResult[]>([]);
 const reload = ref<boolean>(false);
 const resultsCount = ref<number>(50);
 
@@ -194,12 +197,16 @@ const close = (event: Event) => {
   }
 };
 
-const keyup = (event: KeyboardEvent) => {
-  if (event.key === "Escape") {
-    close(event);
+const keydown = (event: KeyboardEvent) => {
+  if (event.isComposing || event.keyCode === IME_KEY_CODE) {
     return;
   }
-  results.value.length = 0;
+
+  if (event.key === "Escape") {
+    close(event);
+  } else if (event.key === "Enter") {
+    void submit(event);
+  }
 };
 
 const init = (string: string) => {
@@ -231,21 +238,29 @@ const submit = async (event: Event) => {
   }
 
   ongoing.value = true;
+  abortLastSearch();
+  const controller = new AbortController();
+  searchAbortController = controller;
+  results.value = [];
 
   try {
-    abortLastSearch();
-    searchAbortController = new AbortController();
-    results.value = [];
-    await search(path, prompt.value, searchAbortController.signal, (item) =>
-      results.value.push(item)
-    );
+    await search(path, prompt.value, controller.signal, (item) => {
+      if (!controller.signal.aborted) {
+        results.value.push(item);
+      }
+    });
   } catch (error: any) {
-    if (error instanceof StatusError && error.is_canceled) {
+    if (
+      controller.signal.aborted ||
+      (error instanceof StatusError && error.is_canceled)
+    ) {
       return;
     }
     $showError(error);
+  } finally {
+    if (searchAbortController === controller) {
+      ongoing.value = false;
+    }
   }
-
-  ongoing.value = false;
 };
 </script>
