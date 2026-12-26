@@ -29,7 +29,7 @@ yarn-error.log*
 *.sln
 *.sw*
 bin/
-build/
+/build/
 
 # Vue distributable files
 /frontend/dist/*
