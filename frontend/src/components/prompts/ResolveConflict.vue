@@ -293,8 +293,8 @@ const toogleCheckAll = (e: Event) => {
 }
 
 .result-override {
-  background-color: var(--input-green);
-  color: var(--textSecondary);
+  background-color: var(--icon-green);
+  color: #252b37;
 }
 
 .result-error {
