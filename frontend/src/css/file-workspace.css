@@ -29,11 +29,6 @@
   --selection: #263654;
 }
 
-.file-workspace :is(button, input, select, a, [tabindex]):focus-visible {
-  outline: 2px solid var(--blue);
-  outline-offset: 3px;
-}
-
 .sidebar-brand {
   display: none;
 }
@@ -166,6 +161,7 @@ nav .sidebar-account {
   padding: 24px 40px 36px;
 }
 
+.file-workspace main > div > header,
 .file-browser > header {
   inset-inline-start: var(--sidebar-width);
   width: calc(100% - var(--sidebar-width));
@@ -175,19 +171,21 @@ nav .sidebar-account {
   border-color: var(--borderPrimary);
 }
 
+.file-workspace main > div > header > img,
 .file-browser > header > img {
   display: none;
 }
 
+.file-workspace main > div > header title,
 .file-browser > header title {
   padding: 0;
 }
 
-.file-browser .action {
+.file-workspace .action {
   border-radius: 7px;
 }
 
-.file-browser .action i {
+.file-workspace .action i {
   font-size: 20px;
 }
 
@@ -275,8 +273,16 @@ nav .sidebar-account {
 
 .listing-heading-actions .button--blue {
   color: white;
-  background: #3068d8;
-  border-color: #3068d8;
+  background: var(--button-primary);
+  border-color: transparent;
+}
+
+.listing-heading-actions .button:hover:not(:disabled) {
+  background: var(--hover);
+}
+
+.listing-heading-actions .button--blue:hover:not(:disabled) {
+  background: var(--button-primary-hover);
 }
 
 .listing-heading-actions i {
@@ -519,6 +525,7 @@ nav .sidebar-account {
   .file-workspace > main {
     padding-inline: 24px;
   }
+  .file-workspace main > div > header,
   .file-browser > header {
     padding-inline: 20px;
   }
@@ -538,9 +545,10 @@ nav .sidebar-account {
     z-index: 10000;
   }
   .file-workspace nav:not(.active),
-  .file-browser #dropdown:not(.active) {
+  .file-workspace #dropdown:not(.active) {
     visibility: hidden;
   }
+  .file-workspace main > div > header,
   .file-browser > header {
     inset-inline-start: 0;
     width: 100%;

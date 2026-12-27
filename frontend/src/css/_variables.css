@@ -1,8 +1,13 @@
 :root {
   --blue: #2196f3;
-  --dark-blue: #1e88e5;
+  --dark-blue: #2454b4;
   --red: #f44336;
   --dark-red: #d32f2f;
+  --button-primary: #3068d8;
+  --button-primary-hover: #2454b4;
+  --button-danger: #c93434;
+  --button-danger-hover: #a92626;
+  --floating-shadow: 0 8px 24px rgb(0 0 0 / 12%);
   --moon-grey: #f2f2f2;
 
   --icon-red: #da4453;
@@ -36,6 +41,9 @@
 }
 
 :root.dark {
+  --dark-blue: #8eb3ff;
+  --dark-red: #ff9a9a;
+  --floating-shadow: 0 8px 24px rgb(0 0 0 / 28%);
   --input-red: rgb(115, 48, 45);
   --input-green: rgb(20, 122, 65);
 
