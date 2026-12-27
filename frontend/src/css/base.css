@@ -10,11 +10,9 @@ body {
   box-sizing: border-box;
 }
 
-*,
-*:hover,
-*:active,
-*:focus {
-  outline: 0;
+:is(button, input, textarea, select, a, [tabindex]):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 a {
@@ -187,9 +185,4 @@ html[dir="rtl"] .breadcrumbs a {
 
 body > div[style*="z-index: 9990"] {
   z-index: 10000 !important;
-}
-
-#modal-background .button:focus {
-  outline: 1px solid #2195f32d;
-  outline-offset: 1px;
 }

@@ -287,23 +287,27 @@ const toogleCheckAll = (e: Event) => {
 .result-error,
 .result-skip {
   font-size: 0.75rem;
-  line-height: 0.75rem;
+  line-height: 1.4;
   border-radius: 0.75rem;
   padding: 0.15rem 0.5rem;
 }
 
 .result-override {
   background-color: var(--input-green);
+  color: var(--textSecondary);
 }
 
 .result-error {
-  background-color: var(--icon-red);
+  background-color: var(--button-danger);
+  color: white;
 }
 .result-rename {
   background-color: var(--icon-orange);
+  color: #252b37;
 }
 .result-skip {
   background-color: var(--icon-blue);
+  color: #252b37;
 }
 
 .result-buttons > button {

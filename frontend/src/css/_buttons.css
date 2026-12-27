@@ -1,18 +1,16 @@
 .button {
-  outline: 0;
-  border: 0;
   padding: 0.5em 1em;
-  border-radius: 0.1em;
+  border-radius: 8px;
   cursor: pointer;
-  background: var(--blue);
+  background: var(--button-primary);
   color: white;
-  border: 1px solid var(--divider);
-  box-shadow: 0 0 5px var(--divider);
-  transition: 0.1s ease all;
+  border: 1px solid transparent;
+  box-shadow: none;
+  transition: 0.15s ease background-color;
 }
 
-.button:hover {
-  background-color: var(--dark-blue);
+.button:hover:not(:disabled) {
+  background-color: var(--button-primary-hover);
 }
 
 .button--block {
@@ -22,11 +20,11 @@
 }
 
 .button--red {
-  background: var(--red);
+  background: var(--button-danger);
 }
 
-.button--blue {
-  background: var(--blue);
+.button--red:hover:not(:disabled) {
+  background: var(--button-danger-hover);
 }
 
 .button--flat {
@@ -37,8 +35,8 @@
   text-transform: uppercase;
 }
 
-.button--flat:hover {
-  background: var(--surfaceSecondary);
+.button--flat:hover:not(:disabled) {
+  background: var(--hover);
 }
 
 .button--flat.button--red {
@@ -46,7 +44,7 @@
 }
 
 .button--flat.button--grey {
-  color: #6f6f6f;
+  color: var(--textSecondary);
 }
 
 .button[disabled] {

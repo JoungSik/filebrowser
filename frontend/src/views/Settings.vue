@@ -1,6 +1,8 @@
 <template>
   <div class="dashboard">
-    <header-bar showMenu showLogo />
+    <header-bar showMenu showLogo>
+      <title>{{ t("sidebar.settings") }}</title>
+    </header-bar>
 
     <div id="nav">
       <div class="wrapper">
